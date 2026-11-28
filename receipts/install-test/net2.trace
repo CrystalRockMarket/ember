@@ -1,0 +1,9 @@
+2234051 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234051, si_uid=1000} ---
+2234051 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234051, si_uid=1000} ---
+2234055 +++ exited with 0 +++
+2234061 +++ exited with 0 +++
+2234058 +++ exited with 0 +++
+2234054 +++ exited with 0 +++
+2234057 +++ exited with 0 +++
+2234053 +++ exited with 0 +++
+2234051 +++ exited with 0 +++

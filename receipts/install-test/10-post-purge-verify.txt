@@ -1,0 +1,16 @@
+--- 2026-11-28T15:50:49-05:00 re-check in a fresh shell (09 used bash's command hash)
+ls: cannot access '/usr/bin/ember': No such file or directory
+ember: gone
+--- AF_INET/AF_INET6 in the three traces:
+net.trace:0
+net2.trace:0
+net3.trace:0
+--- what the 15 status sockets were (unique families):
+     12 sa_family=AF_UNIX
+--- /var/log/ember contents:
+total 8
+drwxr-x---  2 root    139 4096 Nov 28 15:50 .
+drwxrwxr-x 33 root syslog 4096 Nov 28 15:50 ..
+--- dpkg --audit:
+audit_exit=0
+--- residual ember files in /etc /usr /var/lib:

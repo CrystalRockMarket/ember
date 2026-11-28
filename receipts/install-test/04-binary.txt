@@ -1,0 +1,58 @@
+--- 2026-11-28T15:50:30-05:00 ember --version
+ember 0.1.0-beta.1
+EXIT=0
+--- ember --help
+Ember by Kituwa — AI systems administrator for Ubuntu Server (beta)
+
+Getting started
+  sudo ember init              guided setup: model, power level, email, locks
+  sudo ember start             start the agent (and its privileged broker)
+  ember status                 what Ember is doing and how it is configured
+
+Talk to Ember
+  sudo ember chat              interactive session; approve actions inline
+  sudo ember ask "question"    one-shot question
+  sudo ember scan [--deep]     health + security sweep right now
+
+Control
+  ember power [level]          observe | advise | maintain | admin | full
+  ember tune [knob value]      patch, remediation, reboot, window, tone, escalate
+  ember lock add|remove PATH   hide a path from Ember (--sealed for encrypted data)
+  ember lock list | verify     show locks / prove Ember cannot read them
+  ember pending                actions waiting for your approval
+  ember approve|reject ID      decide on a proposal
+
+Knowledge and models
+  ember docs ingest DIR...     build the documentation library (RAG)
+  ember docs search "query"    test what Ember would find
+  ember local assess           recommend a local model for this hardware
+  ember local install [model]  install Ollama + model as an offline fallback
+
+Records
+  ember events [--today]       recent events
+  ember report [--send]        build today's report (optionally email it)
+  ember audit tail [N]         action log · ember audit verify  checks the chain
+  ember mail test              send a test email
+
+Other
+  ember demo                   show Ember's animations
+  ember stop | restart | reload
+  ember version
+
+Flags: --plain (no colour/animation). Env: NO_COLOR, EMBER_NO_ANIM, EMBER_THEME=light.
+Docs: https://ember.kituwa.com/docs · Source: https://github.com/CrystalRockMarket/ember
+EXIT=0
+--- ember status (documented read-only, QUICKSTART step 2)
+       ▄▄▄▄         Ember · trinity · v0.1.0-beta.1
+    ▄█ ▀██▀ █▄      
+   ███      ███     agent       stopped — sudo ember start
+  ▄▄▄        ▄▄▄    broker      stopped — sudo ember start
+  ███   >_   ███    power       observe — Read-only. Watches, explains and reports. Changes nothing.
+   ▀▀▄▄▄   ▄▄▀▀     temperament patch balanced · remediation balanced · reboot never
+    ▀███  ███▀      model       none configured — rules only; add a DeepSeek key or local model
+       ▀  ▀         locks       0 path(s) hidden
+                    docs        none — ember docs ingest DIR
+                    email       off
+
+  Run with sudo to include recent events, proposals and the audit trail.
+EXIT=0

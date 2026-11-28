@@ -1,0 +1,8 @@
+--- 2026-11-28T15:50:30-05:00 sha256 of package
+5ce73fddb743be7290b6e0594b967bbe7423793617330af76e679d73c979ab01  /tmp/opencode/ember-zip/Ember-by-Kituwa/site/releases/latest/ember_0.1.0~beta1_amd64.deb
+--- expected line from SHA256SUMS
+5ce73fddb743be7290b6e0594b967bbe7423793617330af76e679d73c979ab01  ember_0.1.0~beta1_amd64.deb
+--- dpkg-deb control fields
+Package: ember
+Version: 0.1.0~beta1
+Architecture: amd64

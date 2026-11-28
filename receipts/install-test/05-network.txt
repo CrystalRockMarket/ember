@@ -1,0 +1,138 @@
+--- 2026-11-28T15:50:30-05:00 strace -f -e trace=network on version/help/status
+2234029 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234029, si_uid=1000} ---
+2234038 +++ exited with 0 +++
+2234043 +++ exited with 0 +++
+2234033 +++ exited with 0 +++
+2234032 +++ exited with 0 +++
+2234036 +++ exited with 0 +++
+2234035 +++ exited with 0 +++
+2234029 +++ exited with 0 +++
+2234051 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234051, si_uid=1000} ---
+2234051 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234051, si_uid=1000} ---
+2234055 +++ exited with 0 +++
+2234061 +++ exited with 0 +++
+2234058 +++ exited with 0 +++
+2234054 +++ exited with 0 +++
+2234057 +++ exited with 0 +++
+2234053 +++ exited with 0 +++
+2234051 +++ exited with 0 +++
+2234073 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234067, si_uid=1000} ---
+2234079 +++ exited with 0 +++
+2234080 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 3
+2234080 bind(3, {sa_family=AF_UNIX, sun_path=@"13fccca59a57c995/bus/systemctl/system"}, 40) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_RCVBUF, [212992], [4]) = 0
+2234080 setsockopt(3, SOL_SOCKET, SO_RCVBUF, [8388608], 4) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_RCVBUF, [425984], [4]) = 0
+2234080 setsockopt(3, SOL_SOCKET, SO_RCVBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
+2234080 getsockopt(3, SOL_SOCKET, SO_SNDBUF, [212992], [4]) = 0
+2234080 setsockopt(3, SOL_SOCKET, SO_SNDBUF, [8388608], 4) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_SNDBUF, [425984], [4]) = 0
+2234080 setsockopt(3, SOL_SOCKET, SO_SNDBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
+2234080 connect(3, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, 30) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_PEERCRED, {pid=1, uid=0, gid=0}, [12]) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_PEERSEC, "unconfined", [64 => 10]) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_PEERGROUPS, 0x56278df6e390, [256 => 0]) = 0
+2234080 getpeername(3, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, [127 => 30]) = 0
+2234080 getsockopt(3, SOL_SOCKET, SO_ACCEPTCONN, [0], [4]) = 0
+2234080 getsockname(3, {sa_family=AF_UNIX, sun_path=@"13fccca59a57c995/bus/systemctl/system"}, [128 => 40]) = 0
+2234080 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0AUTH EXTERNAL\r\nDATA\r\n", iov_len=22}, {iov_base="NEGOTIATE_UNIX_FD\r\n", iov_len=19}, {iov_base="BEGIN\r\n", iov_len=7}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 48
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="DATA\r\nOK cf351afaf8eed9a0e898b70"..., iov_len=256}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 58
+2234080 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\1\0\0\0m\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=128}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 128
+2234080 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\r\0\0\0\1\0\0\0E\0\0\0\6\1s\0\10\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=":1.42181\0\0\0\0\0\0\0\0\5\1u\0\1\0\0\0\10\1g\0\1s\0\0"..., iov_len=77}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 77
+2234080 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\4\0014\0\0\0\2\0\0\0\250\0\0\0\1\1o\0006\0\0\0/org/fre"..., iov_len=184}, {iov_base="\35\0\0\0org.freedesktop.systemd1.Uni"..., iov_len=52}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 236
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\4\1\1\r\0\0\0\2\0\0\0\225\0\0\0\1\1o\0\25\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="/org/freedesktop/DBus\0\0\0\2\1s\0\24\0\0\0"..., iov_len=157}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 157
+2234080 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\21\0\0\0001\31\26\0005\0\0\0\5\1u\0\2\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.42181\0\0\0\0\0\0\0\0\10\1g\0\1v\0\0"..., iov_len=65}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 65
+2234080 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\4\0012\0\0\0\3\0\0\0\250\0\0\0\1\1o\0006\0\0\0/org/fre"..., iov_len=184}, {iov_base="\35\0\0\0org.freedesktop.systemd1.Uni"..., iov_len=50}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 234
+2234080 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\17\0\0\0R\31\26\0005\0\0\0\5\1u\0\3\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234080 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.42181\0\0\0\0\0\0\0\0\10\1g\0\1v\0\0"..., iov_len=63}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 63
+2234080 +++ exited with 3 +++
+2234075 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2234080, si_uid=1000, si_status=3, si_utime=0, si_stime=0} ---
+2234075 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234067, si_uid=1000} ---
+2234085 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 3
+2234085 bind(3, {sa_family=AF_UNIX, sun_path=@"b306cf638da8c065/bus/systemctl/system"}, 40) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_RCVBUF, [212992], [4]) = 0
+2234085 setsockopt(3, SOL_SOCKET, SO_RCVBUF, [8388608], 4) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_RCVBUF, [425984], [4]) = 0
+2234085 setsockopt(3, SOL_SOCKET, SO_RCVBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
+2234085 getsockopt(3, SOL_SOCKET, SO_SNDBUF, [212992], [4]) = 0
+2234085 setsockopt(3, SOL_SOCKET, SO_SNDBUF, [8388608], 4) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_SNDBUF, [425984], [4]) = 0
+2234085 setsockopt(3, SOL_SOCKET, SO_SNDBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
+2234085 connect(3, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, 30) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_PEERCRED, {pid=1, uid=0, gid=0}, [12]) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_PEERSEC, "unconfined", [64 => 10]) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_PEERGROUPS, 0x62f01bc14390, [256 => 0]) = 0
+2234085 getpeername(3, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, [127 => 30]) = 0
+2234085 getsockopt(3, SOL_SOCKET, SO_ACCEPTCONN, [0], [4]) = 0
+2234085 getsockname(3, {sa_family=AF_UNIX, sun_path=@"b306cf638da8c065/bus/systemctl/system"}, [128 => 40]) = 0
+2234085 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0AUTH EXTERNAL\r\nDATA\r\n", iov_len=22}, {iov_base="NEGOTIATE_UNIX_FD\r\n", iov_len=19}, {iov_base="BEGIN\r\n", iov_len=7}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 48
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="DATA\r\nOK cf351afaf8eed9a0e898b70"..., iov_len=256}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 58
+2234085 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\1\0\0\0m\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=128}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 128
+2234085 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\r\0\0\0\1\0\0\0E\0\0\0\6\1s\0\10\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=":1.42182\0\0\0\0\0\0\0\0\5\1u\0\1\0\0\0\10\1g\0\1s\0\0"..., iov_len=77}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 77
+2234085 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\4\0014\0\0\0\2\0\0\0\250\0\0\0\1\1o\0006\0\0\0/org/fre"..., iov_len=184}, {iov_base="\35\0\0\0org.freedesktop.systemd1.Uni"..., iov_len=52}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 236
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\4\1\1\r\0\0\0\2\0\0\0\225\0\0\0\1\1o\0\25\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="/org/freedesktop/DBus\0\0\0\2\1s\0\24\0\0\0"..., iov_len=157}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 157
+2234085 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\21\0\0\0s\31\26\0005\0\0\0\5\1u\0\2\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.42182\0\0\0\0\0\0\0\0\10\1g\0\1v\0\0"..., iov_len=65}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 65
+2234085 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\4\0012\0\0\0\3\0\0\0\250\0\0\0\1\1o\0006\0\0\0/org/fre"..., iov_len=184}, {iov_base="\35\0\0\0org.freedesktop.systemd1.Uni"..., iov_len=50}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 234
+2234085 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\17\0\0\0\224\31\26\0005\0\0\0\5\1u\0\3\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234085 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.42182\0\0\0\0\0\0\0\0\10\1g\0\1v\0\0"..., iov_len=63}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 63
+2234085 +++ exited with 3 +++
+2234075 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2234085, si_uid=1000, si_status=3, si_utime=0, si_stime=0} ---
+2234075 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234067, si_uid=1000} ---
+2234097 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 3
+2234097 bind(3, {sa_family=AF_UNIX, sun_path=@"aa109f6db5267c6e/bus/systemctl/system"}, 40) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_RCVBUF, [212992], [4]) = 0
+2234097 setsockopt(3, SOL_SOCKET, SO_RCVBUF, [8388608], 4) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_RCVBUF, [425984], [4]) = 0
+2234097 setsockopt(3, SOL_SOCKET, SO_RCVBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
+2234097 getsockopt(3, SOL_SOCKET, SO_SNDBUF, [212992], [4]) = 0
+2234097 setsockopt(3, SOL_SOCKET, SO_SNDBUF, [8388608], 4) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_SNDBUF, [425984], [4]) = 0
+2234097 setsockopt(3, SOL_SOCKET, SO_SNDBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
+2234097 connect(3, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, 30) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_PEERCRED, {pid=1, uid=0, gid=0}, [12]) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_PEERSEC, "unconfined", [64 => 10]) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_PEERGROUPS, 0x5c9277654390, [256 => 0]) = 0
+2234097 getpeername(3, {sa_family=AF_UNIX, sun_path="/run/dbus/system_bus_socket"}, [127 => 30]) = 0
+2234097 getsockopt(3, SOL_SOCKET, SO_ACCEPTCONN, [0], [4]) = 0
+2234097 getsockname(3, {sa_family=AF_UNIX, sun_path=@"aa109f6db5267c6e/bus/systemctl/system"}, [128 => 40]) = 0
+2234097 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0AUTH EXTERNAL\r\nDATA\r\n", iov_len=22}, {iov_base="NEGOTIATE_UNIX_FD\r\n", iov_len=19}, {iov_base="BEGIN\r\n", iov_len=7}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 48
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="DATA\r\nOK cf351afaf8eed9a0e898b70"..., iov_len=256}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 58
+2234097 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\0\0\0\0\1\0\0\0m\0\0\0\1\1o\0\25\0\0\0/org/fre"..., iov_len=128}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 128
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\r\0\0\0\1\0\0\0E\0\0\0\6\1s\0\10\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=":1.42183\0\0\0\0\0\0\0\0\5\1u\0\1\0\0\0\10\1g\0\1s\0\0"..., iov_len=77}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 77
+2234097 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\4\0014\0\0\0\2\0\0\0\250\0\0\0\1\1o\0007\0\0\0/org/fre"..., iov_len=184}, {iov_base="\35\0\0\0org.freedesktop.systemd1.Uni"..., iov_len=52}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 236
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\4\1\1\r\0\0\0\2\0\0\0\225\0\0\0\1\1o\0\25\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="/org/freedesktop/DBus\0\0\0\2\1s\0\24\0\0\0"..., iov_len=157}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 157
+2234097 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\21\0\0\0\265\31\26\0005\0\0\0\5\1u\0\2\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.42183\0\0\0\0\0\0\0\0\10\1g\0\1v\0\0"..., iov_len=65}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 65
+2234097 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\4\0012\0\0\0\3\0\0\0\250\0\0\0\1\1o\0007\0\0\0/org/fre"..., iov_len=184}, {iov_base="\35\0\0\0org.freedesktop.systemd1.Uni"..., iov_len=50}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 234
+2234097 recvmsg(3, {msg_namelen=0}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\2\1\1\17\0\0\0\326\31\26\0005\0\0\0\5\1u\0\3\0\0\0", iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 24
+2234097 recvmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\1s\0\10\0\0\0:1.42183\0\0\0\0\0\0\0\0\10\1g\0\1v\0\0"..., iov_len=63}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_CMSG_CLOEXEC) = 63
+2234097 +++ exited with 3 +++
+2234075 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2234097, si_uid=1000, si_status=3, si_utime=0, si_stime=0} ---
+2234075 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=2234067, si_uid=1000} ---
+2234072 +++ exited with 0 +++
+2234071 +++ exited with 0 +++
+2234077 +++ exited with 0 +++
+2234073 +++ exited with 0 +++
+2234075 +++ exited with 0 +++
+2234074 +++ exited with 0 +++
+2234067 +++ exited with 0 +++
+--- connect/sendto/socket lines:
+net.trace:0
+net2.trace:0
+net3.trace:15
