@@ -1,0 +1,33 @@
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+# files written on kituwa-cloud-1 for ember.kituwa.com
+-rw-r--r-- 1 root root 6493 Nov 28 21:00 /etc/nginx/sites-available/ember.kituwa.com.conf
+lrwxrwxrwx 1 root root 48 Nov 28 20:54 /etc/nginx/sites-enabled/ember.kituwa.com.conf -> /etc/nginx/sites-available/ember.kituwa.com.conf
+drwxr-xr-x 2 ubuntu ubuntu 4096 Nov 28 20:55 /home/ubuntu/services/ember-gate
+drwxr-xr-x 6 ubuntu ubuntu 4096 Nov 28 20:52 /var/www/ember.kituwa.com
+drwxr-xr-x 2 ubuntu ubuntu 4096 Nov 28 20:55 /var/www/ember.kituwa.com-private
+drwxr-xr-x 2 root root 4096 Nov 28 20:55 /etc/letsencrypt/live/ember.kituwa.com
+drwxr-xr-x 2 root root 4096 Nov 28 20:55 /etc/letsencrypt/archive/ember.kituwa.com
+-rw-r--r-- 1 root root 616 Nov 28 20:55 /etc/letsencrypt/renewal/ember.kituwa.com.conf
+
+# vhost sha256 and symlink target
+cd9ec6787a9259904b03b586d12c10a28236dff8c3ed3e7795a3510eb458cd79  /etc/nginx/sites-available/ember.kituwa.com.conf
+/etc/nginx/sites-available/ember.kituwa.com.conf
+
+# gate
+total 16
+drwxr-xr-x  2 ubuntu ubuntu 4096 Nov 28 20:55 .
+drwxr-xr-x 43 ubuntu ubuntu 4096 Nov 28 20:53 ..
+-rw-------  1 ubuntu ubuntu  156 Nov 28 20:55 .env
+-rw-r--r--  1 ubuntu ubuntu 1749 Nov 28 20:54 docker-compose.yml
+ember-oauth2-proxy quay.io/oauth2-proxy/oauth2-proxy:v7.12.0 Up 7 minutes 127.0.0.1:4193->4180/tcp
+
+# public root: 45 files, 24M
+# private root: 1 files
+# ownership/mode sample
+ubuntu:ubuntu 644 /var/www/ember.kituwa.com/index.html
+ubuntu:ubuntu 644 /var/www/ember.kituwa.com/releases/latest/SHA256SUMS
+ubuntu:ubuntu 644 /var/www/ember.kituwa.com-private/index.html

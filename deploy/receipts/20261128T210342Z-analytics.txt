@@ -1,0 +1,29 @@
+# Analytics (Umami, cookieless) — ember.kituwa.com — 20261128T210342Z (UTC)
+
+website id: bdd48e7a-29ff-4121-896d-62e49d690bf4  (created via /opt/umami-kituwa API on kituwa-cloud-1, domain ember.kituwa.com)
+page tag:  https://analytics.kituwa.com/script.js  data-website-id=<id>  data-host-url=https://ember.kituwa.com
+beacon:    https://ember.kituwa.com/api/send  -> 127.0.0.1:3100/api/send (same origin; no cookies)
+
+## measured pageview (headless Chrome, real Chrome UA, page loaded from the live URL)
+   GET / -> analytics script -> same-origin /api/send -> stored
+
+## why the beacon is first-party
+   https://analytics.kituwa.com/api/send answers a preflight with TWO
+   access-control-allow-origin headers (one from Umami, one added by the
+   analytics.kituwa.com vhost). Browsers reject that, so a cross-origin
+   POST from any Kituwa site fails. Reported for the analytics owner.
+
+## preflight as observed
+   HTTP/2 204 
+   access-control-allow-origin: *
+   access-control-allow-headers: *
+   access-control-allow-methods: GET, DELETE, POST, PUT, PATCH, OPTIONS
+   access-control-max-age: 86400
+   access-control-allow-origin: *
+
+## pageviews recorded for this website (last hour, from the Umami API)
+
+
+   stats    {'pageviews': 6, 'visitors': 4, 'visits': 5, 'bounces': 4, 'totaltime': 28, 'comparison': {'pageviews': 0, 'visitors': 0, 'visits': 0, 'bounces': 0, 'totaltime': 0}}
+   browsers [{'x': 'chrome', 'y': 3}, {'x': 'crios', 'y': 1}]
+   paths    [{'x': '/', 'y': 4}]

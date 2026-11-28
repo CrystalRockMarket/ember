@@ -1,0 +1,155 @@
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/art.kituwa.com:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/art.kituwa.com:11
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/art.kituwa.com:29
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/art.kituwa.com:57
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/atlas-kituwa:12
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/atlas-kituwa:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/autome-kituwa:12
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/autome-kituwa:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/blog-kituwa.com:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/blog-kituwa.com:18
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/blog-kituwa.com:42
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/bootablelinux.kituwa.com.conf:31
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/bootablelinux.kituwa.com.conf:32
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/bootablelinux.kituwa.com.conf:54
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/booth.kituwa.com:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/booth.kituwa.com:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/bounty.kituwa.com:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/bounty.kituwa.com:11
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/business.kituwa.com.conf:23
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/business.kituwa.com.conf:24
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/buy.kituwa.com:12
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/buy.kituwa.com:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/carvana.kituwa.com.conf:20
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/carvana.kituwa.com.conf:21
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/community-mirrors:21
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/crypto.kituwa.com:45
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/data-kituwa-drive:23
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/data-kituwa-drive:24
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/deck-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/deck-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/downloads-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/downloads-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/duckweed-kituwa:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/duckweed-kituwa:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/edge.kituwa.com.conf:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/edge.kituwa.com.conf:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/ember.kituwa.com.conf:54
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/emoji-kituwa.conf:36
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/facebook-kituwa-https:3
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/facebook-kituwa-https:4
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/faucet-kituwa:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/faucet-kituwa:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/finance-kituwa-https:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/finance-kituwa-https:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/find-kituwa:35
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/float.kituwa.com:18
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/float.kituwa.com:19
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/formulary.kituwa.com.conf:19
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/formulary.kituwa.com.conf:20
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/gpu.kituwa.com:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/gpu.kituwa.com:11
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/helm-kituwa-https:20
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/helm-kituwa-https:21
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/immich-kituwa:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/immich-kituwa:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/inbox-kituwa:21
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/inbox-kituwa:22
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/insights.kituwa.com.conf:12
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/insights.kituwa.com.conf:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/invoice-kituwa-https:34
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/invoice-kituwa-https:35
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/k3s-kituwa.conf:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/k3s-kituwa.conf:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/kali-kituwa-http:76
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/kali-kituwa-http:77
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/kituwa-network.conf:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/kituwa-network.conf:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/kituwa-notes-https:3
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/kituwa-notes-https:4
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/links-kituwa:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/links-kituwa:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/list-studio-staging-https:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/list-studio-staging-https:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/mcp.kituwa.com:28
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/mcp.kituwa.com:29
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/messages-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/messages-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/mike.kituwa.com.conf:12
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/mike.kituwa.com.conf:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/moments-kituwa-https:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/moments-kituwa-https:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/monitor-kituwa.conf:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/monitor-kituwa.conf:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/notify-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/notify-kituwa:11
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/patent.kituwa.com:8
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/patent.kituwa.com:8
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/photos-kituwa.conf:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/photos-kituwa.conf:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/pokemon-kituwa-http:23
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/price-atlas.kituwa.com:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/price-atlas.kituwa.com:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/receipts-kituwa:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/receipts-kituwa:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/receipts-kituwa:36
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/referme-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/referstash-kituwa-https:3
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/referstash.com:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/referstash.com:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/registry.kituwa.com:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/registry.kituwa.com:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/render-kituwa.conf:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/render-kituwa.conf:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/rewind-kituwa-https:3
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/rewind-kituwa-https:4
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/schedule-kituwa:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/schedule-kituwa:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/searchall-https:3
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/searchall-https:4
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/searchme-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/searchme-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/seller-kituwa-https:12
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/seller-kituwa-https:13
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/shopdigital-https:109
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/shopdigital-https:156
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/shopdigital-https:188
+2026/11/28 21:03:52 [warn] 4114951#4114951: duplicate MIME type "text/html" in /etc/nginx/sites-enabled/shopdigital-https:272
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/shortlink-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/shortlink-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/social:4
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/social:5
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/spaceshipcheapestdomain.kituwa.com.conf:23
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/spaceshipcheapestdomain.kituwa.com.conf:24
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/sponsor-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/sponsor-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/start.kituwa.com:20
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/start.kituwa.com:21
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/status-kituwa-https:14
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/status-kituwa-https:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/storage-kituwa:17
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/storage-kituwa:18
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/studio.kituwa.com:15
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/studio.kituwa.com:16
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/thisnthat.kituwa.com:39
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/thisnthat.kituwa.com:40
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/toungedrum.kituwa.com.conf:23
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/toungedrum.kituwa.com.conf:24
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/tts-kituwa:9
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/tts-kituwa:10
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/tumble-kituwa.conf:21
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/tumble-kituwa.conf:22
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/twitch.kituwa.com.conf:28
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/twitch.kituwa.com.conf:29
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/typing.kituwa.com.conf:25
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/typing.kituwa.com.conf:26
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/vpn.kituwa.com.conf:35
+2026/11/28 21:03:52 [warn] 4114951#4114951: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/vpn.kituwa.com.conf:36
+2026/11/28 21:03:52 [notice] 4114951#4114951: ModSecurity-nginx v1.0.3 (rules loaded inline/local/remote: 0/914/0)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

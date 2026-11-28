@@ -1,0 +1,17 @@
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+# ember.kituwa.com nginx error-log lines since go-live (2026-11-28 20:55 UTC)
+total: 3
+      1 [error] 105
+      2 [error] 182
+
+# any 5xx or upstream failures involving ember?
+(none above means none)
+
+# full lines
+2026/11/28 20:54:40 [error] 4042357#4042357: *1507576 open() "/var/www/html/.well-known/acme-challenge/Eu_5zc7A6LNXVswo9E4HzA7Eyw_NM-ezuRP9PxHwwgU" failed (2: No such file or directory), client: 23.178.112.105, server: ember.kituwa.com, request: "GET /.well-known/acme-challenge/Eu_5zc7A6LNXVswo9E4HzA7Eyw_NM-ezuRP9PxHwwgU HTTP/1.1", host: "ember.kituwa.com"
+2026/11/28 20:57:55 [error] 4055578#4055578: *1509880 access forbidden by rule, client: 46.151.182.7, server: ember.kituwa.com, request: "GET /.env HTTP/1.1", host: "ember.kituwa.com"
+2026/11/28 20:57:55 [error] 4055562#4055562: *1509887 access forbidden by rule, client: 46.151.182.7, server: ember.kituwa.com, request: "GET /.github/copilot-instructions.md HTTP/1.1", host: "ember.kituwa.com"

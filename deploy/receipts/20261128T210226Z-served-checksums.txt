@@ -1,0 +1,12 @@
+# served-bytes checksum verification — 20261128T210226Z (UTC), fetched over HTTPS from ember.kituwa.com
+# manifest: https://ember.kituwa.com/releases/latest/SHA256SUMS
+ember_0.1.0~beta1_amd64.deb: OK
+ember_0.1.0~beta1_arm64.deb: OK
+ember_0.1.0-beta.1_linux_amd64.tar.gz: OK
+ember_0.1.0-beta.1_linux_arm64.tar.gz: OK
+
+# manifest bytes as served:
+5ce73fddb743be7290b6e0594b967bbe7423793617330af76e679d73c979ab01  ember_0.1.0~beta1_amd64.deb
+eddc09a8dc5d68e5adc6814b77e4fb1711c21c503a0df7940d750a667f5bdcea  ember_0.1.0~beta1_arm64.deb
+9273d3d78e9579ff506e03508cc3116ac624f8850d901d3eb4df9feed7aef059  ember_0.1.0-beta.1_linux_amd64.tar.gz
+abf0f1a2cf138a4c3667e7e7c1236360ba2e786bc7ef109166dfe83c6171bc92  ember_0.1.0-beta.1_linux_arm64.tar.gz

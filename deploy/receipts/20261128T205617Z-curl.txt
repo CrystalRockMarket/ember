@@ -1,0 +1,9 @@
+# ember.kituwa.com live checks — 20261128T205617Z (UTC), run from trinity
+
+/                            status=200 type=text/html; charset=utf-8 redirect=
+/docs/                       status=200 type=text/html; charset=utf-8 redirect=
+/install.sh                  status=200 type=text/plain; charset=utf-8 redirect=
+/releases/latest/SHA256SUMS  status=200 type=application/octet-stream redirect=
+/no-such-page                status=404 type=text/html; charset=utf-8 redirect=
+/admin/                      status=302 type=text/html; charset=utf-8 redirect=https://auth.kituwa.com/authorize?approval_prompt=force&client_id=9d4aeaa1-a210-458e-81b0-9e4f40a2be27&code_challenge=ErKjXA1sG_ptOWfSfuv5CfY9yGQaMje6LKDC2j6urDA&code_challenge_method=S256&redirect_uri=https%3A%2F%2Fember.kituwa.com%2Fadmin%2Foidc%2Fcallback&response_type=code&scope=openid+profile+email+groups&state=UN2qKHrqW2sI1Fwlw8FP5JQFn3Qv7HOWyqbb8VqV6IM%3A%2F
+/admin/login                 status=302 type=text/html redirect=https://ember.kituwa.com/oauth2/start?rd=https%3A%2F%2Fember.kituwa.com%2Fadmin%2F

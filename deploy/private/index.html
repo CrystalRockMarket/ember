@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ember status · private</title>
+<style>
+:root { --bg:#171817; --panel:#20211f; --line:#35352f; --ink:#f4ebe0; --muted:#c3b8ac;
+        --ember:#fa805b; --ok:#8fb996; --bad:#ff6b5b; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+        font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif; }
+main { width:min(1040px,calc(100% - 40px)); margin:0 auto; padding:40px 0 72px; }
+h1 { font-size:1.6rem; margin:0 0 4px; letter-spacing:-.02em; }
+h2 { font-size:.78rem; font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--ember);
+      margin:38px 0 12px; }
+p.sub { color:var(--muted); margin:0 0 8px; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:999px;
+         padding:2px 10px; font-size:.75rem; color:var(--muted); }
+table { width:100%; border-collapse:collapse; background:var(--panel);
+         border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line);
+         vertical-align:top; font-size:.9rem; }
+th { color:var(--muted); font-weight:600; font-size:.74rem; text-transform:uppercase;
+      letter-spacing:.1em; }
+tr:last-child td { border-bottom:none; }
+code { font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:.82rem;
+        color:var(--muted); word-break:break-all; }
+code.t { color:var(--ink); }
+.ok { color:var(--ok); font-weight:650; }
+.bad { color:var(--bad); font-weight:650; }
+.muted { color:#8d857c; }
+a { color:#ffc29d; }
+.note { margin-top:10px; color:var(--muted); font-size:.86rem; }
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">private · operators only</span>
+  <h1>Ember by Kituwa — release status</h1>
+  <p class="sub">Release <strong>v0.1.0-beta.1</strong> · public beta · published <code>2026-11-28T21:02:15Z</code></p>
+  <p class="sub">Public site: <a href="https://ember.kituwa.com/">ember.kituwa.com</a></p>
+
+  <h2>Packages and digests</h2>
+  <table>
+    <tr><th>Package</th><th>SHA-256 (published)</th><th>Served bytes</th></tr>
+    <tr><td><code>ember_0.1.0~beta1_amd64.deb</code></td><td><code class=t>5ce73fddb743be7290b6e0594b967bbe7423793617330af76e679d73c979ab01</code></td><td class=muted>not checked</td></tr><tr><td><code>ember_0.1.0~beta1_arm64.deb</code></td><td><code class=t>eddc09a8dc5d68e5adc6814b77e4fb1711c21c503a0df7940d750a667f5bdcea</code></td><td class=muted>not checked</td></tr><tr><td><code>ember_0.1.0-beta.1_linux_amd64.tar.gz</code></td><td><code class=t>9273d3d78e9579ff506e03508cc3116ac624f8850d901d3eb4df9feed7aef059</code></td><td class=muted>not checked</td></tr><tr><td><code>ember_0.1.0-beta.1_linux_arm64.tar.gz</code></td><td><code class=t>abf0f1a2cf138a4c3667e7e7c1236360ba2e786bc7ef109166dfe83c6171bc92</code></td><td class=muted>not checked</td></tr>
+  </table>
+  <p class="note">Digests are read from the published <code>/releases/latest/SHA256SUMS</code>;
+  the last column is the digest of the file fetched over HTTPS from this host.</p>
+
+  <h2>Live checks</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th><th>Evidence</th></tr>
+    <tr><td>GET / (public beta)</td><td><span class="ok">PASS</span></td><td><code>200, TLS cert CN=ember.kituwa.com, LE YE1</code></td></tr><tr><td>Network bar first in &lt;body&gt;</td><td><span class="ok">PASS</span></td><td><code>&lt;kituwa-network data-site=&quot;site-ember&quot;&gt; on /, /docs/ and 404</code></td></tr><tr><td>GET /docs/</td><td><span class="ok">PASS</span></td><td><code>200, bar present, same-origin network.js</code></td></tr><tr><td>Unknown path</td><td><span class="ok">PASS</span></td><td><code>404, branded /404.html, bar present</code></td></tr><tr><td>GET /install.sh</td><td><span class="ok">PASS</span></td><td><code>200, text/plain; charset=utf-8, no-cache</code></td></tr><tr><td>Packages vs served SHA256SUMS</td><td><span class="ok">PASS</span></td><td><code>4/4 sha256sum -c OK over HTTPS</code></td></tr><tr><td>/admin/ Pocket ID gate</td><td><span class="ok">PASS</span></td><td><code>302 to auth.kituwa.com, PKCE S256, exact callback</code></td></tr><tr><td>Private root isolation</td><td><span class="ok">PASS</span></td><td><code>404/400 on direct and traversal probes</code></td></tr><tr><td>nginx -t</td><td><span class="ok">PASS</span></td><td><code>syntax ok, test successful</code></td></tr><tr><td>Operator passkey sign-in</td><td><span class="bad">FAIL</span></td><td><code>needs the owner&#x27;s passkey; gate redirects only</code></td></tr>
+  </table>
+
+  <h2>Pocket ID gate</h2>
+  <table>
+    <tr><th>Stage</th><th>What it proves</th><th>State</th></tr>
+    <tr><td><code>discovery</code></td><td>https://auth.kituwa.com/.well-known/openid-configuration</td><td class=ok>verified at publish</td></tr><tr><td><code>authorize</code></td><td>GET /admin/ -&gt; 302 to auth.kituwa.com</td><td class=ok>verified at publish</td></tr><tr><td><code>callback</code></td><td>registered exact URI /admin/oidc/callback</td><td class=ok>verified at publish</td></tr><tr><td><code>token</code></td><td>oauth2-proxy code exchange</td><td class=ok>exercised only by a real sign-in</td></tr><tr><td><code>userinfo</code></td><td>oauth2-proxy id_token claims incl. groups</td><td class=ok>exercised only by a real sign-in</td></tr><tr><td><code>session</code></td><td>operator passkey ceremony, cookie _kituwa_ember</td><td class=bad>PENDING operator sign-in</td></tr>
+  </table>
+  <p class="note">The final stage needs the owner's passkey. Until it is recorded, the gate is
+  wired and redirecting but the sign-in journey is unverified.</p>
+
+  <h2>Operations</h2>
+  <ul class="note">
+    <li>Gate: oauth2-proxy v7.12.0, 127.0.0.1:4193, client <code>Ember — Admin</code>, group <code>operators</code>.</li>
+    <li>Public root <code>/var/www/ember.kituwa.com</code>; this page lives in <code>/var/www/ember.kituwa.com-private</code>.</li>
+    <li>Publish and rollback: <code>deploy/publish.sh</code>, <code>deploy/rollback.sh</code> in the project.</li>
+  </ul>
+</main>
+</body>
+</html>

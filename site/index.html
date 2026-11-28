@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember by Kituwa · AI systems administrator for Ubuntu Server</title>
+<meta name="description" content="Ember watches your Ubuntu server, explains what it sees, fixes what you allow and emails you the rest. Sandboxed, policy-checked, audited, open source.">
+<link rel="canonical" href="https://ember.kituwa.com/">
+<link rel="icon" href="/brand/icons/favicon.ico" sizes="any">
+<link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#171817">
+<meta property="og:title" content="Ember by Kituwa">
+<meta property="og:description" content="Ember watches your Ubuntu server, explains what it sees, fixes what you allow and emails you the rest. Sandboxed, policy-checked, audited, open source.">
+<meta property="og:url" content="https://ember.kituwa.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ember.kituwa.com/brand/artwork/ember-social-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ember by Kituwa logo on a charcoal background">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<kituwa-network data-site="site-ember"><a href="https://hub.kituwa.com/network/">Kituwa Network · Our other sites</a></kituwa-network>
+<script type="module" defer src="/assets/kituwa-network/v5/network.js"></script>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" class="ember-motion " data-state="idle" role="img" aria-label="Ember"><g class="ember-mark"><g class="ember-walls"><path class="ember-wall" style="--wall-index:0" d="M432 98 Q627 32 821 98 Q844 108 831 136 L765 280 Q756 301 735 301 H519 Q497 301 487 279 L422 137 Q408 108 432 98Z"/><path class="ember-wall" style="--wall-index:1" d="M878 161 Q893 135 919 151 Q1063 253 1140 426 Q1151 457 1121 467 L961 513 Q940 519 925 502 L802 336 Q790 320 801 299Z"/><path class="ember-wall" style="--wall-index:2" d="M970 549 L1138 514 Q1169 508 1173 539 Q1192 729 1094 900 Q1079 924 1056 911 L909 806 Q891 794 896 773 L945 574 Q951 554 970 549Z"/><path class="ember-wall" style="--wall-index:3" d="M847 834 Q867 823 884 838 L1023 950 Q1043 970 1026 991 Q888 1134 681 1174 Q650 1179 650 1152 L647 961 Q647 945 663 936Z"/><path class="ember-wall" style="--wall-index:4" d="M407 835 L592 936 Q609 945 609 964 L605 1151 Q602 1178 575 1174 Q368 1138 226 991 Q210 972 227 951 L366 838 Q387 823 407 835Z"/><path class="ember-wall" style="--wall-index:5" d="M116 514 L285 549 Q303 553 308 573 L357 773 Q362 794 344 807 L203 910 Q178 923 162 899 Q65 730 81 541 Q84 509 116 514Z"/><path class="ember-wall" style="--wall-index:6" d="M335 152 Q361 135 375 160 L453 299 Q464 319 452 337 L326 503 Q313 520 291 513 L131 467 Q101 458 113 426 Q194 255 335 152Z"/></g><path class="ember-prompt" d="M460 519Q474 501 492 513L605 596Q624 613 605 631L492 713Q474 727 460 709Q447 692 464 678L553 613L464 549Q447 536 460 519ZM648 679H780A22 22 0 0 1 780 723H648A22 22 0 0 1 648 679Z"/></g></svg> Ember <small>BY KITUWA</small></a>
+  <span class="pill" title="Beta: use on servers you can rebuild">Beta</span>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="/#how">How it works</a>
+    <a class="hide-sm" href="/#power">Power</a>
+    <a class="hide-sm" href="/#locks">Locks</a>
+    <a href="/docs/">Docs</a>
+    <a href="https://github.com/CrystalRockMarket/ember">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-art" role="img" aria-label="The Ember mark: seven ivory walls around a glowing terminal prompt"></div>
+  <div class="wrap">
+    <span class="eyebrow">Ember by Kituwa · open source · beta</span>
+    <h1>An AI sysadmin that <em>keeps watch</em> over your server.</h1>
+    <p class="lede">Ember lives on your Ubuntu server. It watches everything, explains what it sees in plain English, fixes what you've allowed, and emails you about the rest. Every action is policy-checked, sandboxed and written to a tamper-evident log.</p>
+    <div class="install"><code id="installcmd">curl -fsSL https://ember.kituwa.com/install.sh | sudo sh</code><button type="button" data-copy="installcmd">Copy</button></div>
+    <div class="actions">
+      <a class="btn primary" href="/docs/#quick-start-testing-ember-today">Get started</a>
+      <a class="btn" href="https://github.com/CrystalRockMarket/ember">View the source</a>
+    </div>
+    <p class="warnline"><b>Beta. Use responsibly.</b> Whenever you give an AI access to a server, hope for the best and prepare for the worst. Have backups and test your restore routine.</p>
+  </div>
+</section>
+
+<section class="block" id="meet">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Meet Ember</span>
+      <h2>The logo is the avatar. The ring shows you what Ember is doing.</h2>
+      <p class="lede">In the terminal, the seven-wall mark is drawn from the real logo geometry. It glows wall by wall while Ember thinks, breathes while it talks, and turns while it works. On long jobs the walls light up one by one as the work completes, alongside step counts and time remaining.</p>
+    </div>
+    <div class="meet">
+      <div class="stagebox">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" class="ember-motion " data-state="thinking" role="img" aria-label="Ember animation"><g class="ember-mark"><g class="ember-walls"><path class="ember-wall" style="--wall-index:0" d="M432 98 Q627 32 821 98 Q844 108 831 136 L765 280 Q756 301 735 301 H519 Q497 301 487 279 L422 137 Q408 108 432 98Z"/><path class="ember-wall" style="--wall-index:1" d="M878 161 Q893 135 919 151 Q1063 253 1140 426 Q1151 457 1121 467 L961 513 Q940 519 925 502 L802 336 Q790 320 801 299Z"/><path class="ember-wall" style="--wall-index:2" d="M970 549 L1138 514 Q1169 508 1173 539 Q1192 729 1094 900 Q1079 924 1056 911 L909 806 Q891 794 896 773 L945 574 Q951 554 970 549Z"/><path class="ember-wall" style="--wall-index:3" d="M847 834 Q867 823 884 838 L1023 950 Q1043 970 1026 991 Q888 1134 681 1174 Q650 1179 650 1152 L647 961 Q647 945 663 936Z"/><path class="ember-wall" style="--wall-index:4" d="M407 835 L592 936 Q609 945 609 964 L605 1151 Q602 1178 575 1174 Q368 1138 226 991 Q210 972 227 951 L366 838 Q387 823 407 835Z"/><path class="ember-wall" style="--wall-index:5" d="M116 514 L285 549 Q303 553 308 573 L357 773 Q362 794 344 807 L203 910 Q178 923 162 899 Q65 730 81 541 Q84 509 116 514Z"/><path class="ember-wall" style="--wall-index:6" d="M335 152 Q361 135 375 160 L453 299 Q464 319 452 337 L326 503 Q313 520 291 513 L131 467 Q101 458 113 426 Q194 255 335 152Z"/></g><path class="ember-prompt" d="M460 519Q474 501 492 513L605 596Q624 613 605 631L492 713Q474 727 460 709Q447 692 464 678L553 613L464 549Q447 536 460 519ZM648 679H780A22 22 0 0 1 780 723H648A22 22 0 0 1 648 679Z"/></g></svg>
+        <div class="states" role="group" aria-label="Ember state">
+          <button type="button" data-st="idle" aria-pressed="false">Idle</button>
+          <button type="button" data-st="thinking" aria-pressed="true">Thinking</button>
+          <button type="button" data-st="writing" aria-pressed="false">Talking</button>
+          <button type="button" data-st="working" aria-pressed="false">Working</button>
+          <button type="button" data-st="progress" aria-pressed="false">Progress</button>
+        </div>
+        <p class="statecap" id="statecap" role="status">Thinking: the walls brighten in sequence.</p>
+      </div>
+      <div>
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>mike@web-01: ~ (example session)</span></div>
+<pre>           <span style="color:rgb(250,128,91)">▄▄▄▄</span>            
+       <span style="color:rgb(244,235,224)">▄▄</span> <span style="color:rgb(250,128,91)">██████</span> <span style="color:rgb(244,235,224)">▄▄</span>        
+     <span style="color:rgb(244,235,224)">▄███▄</span> <span style="color:rgb(250,128,91)">▀▀▀▀</span> <span style="color:rgb(244,235,224)">▄███▄</span>      <span style="color:rgb(244,235,224);font-weight:700">E M B E R</span>
+    <span style="color:rgb(244,235,224)">▄███▀</span>        <span style="color:rgb(244,235,224)">▀███▄</span>     <span style="color:rgb(195,184,172)">B Y   K I T U W A</span>
+    <span style="color:rgb(244,235,224)">▄</span> <span style="color:rgb(244,235,224)">▀▀</span>          <span style="color:rgb(244,235,224)">▀▀</span> <span style="color:rgb(244,235,224)">▄</span>     
+    <span style="color:rgb(244,235,224)">███▄</span>    <span style="color:rgb(250,128,91);font-weight:700">&gt;_</span>    <span style="color:rgb(244,235,224)">▄███</span>     <span style="color:rgb(195,184,172)">AI systems administrator for Ubuntu Server</span>
+    <span style="color:rgb(244,235,224)">████</span>          <span style="color:rgb(244,235,224)">████</span>     <span style="color:rgb(195,184,172)">v0.1.0-beta.1 · open source</span>
+    <span style="color:rgb(244,235,224)">▀▀▀</span> <span style="color:rgb(244,235,224)">▄▄</span>      <span style="color:rgb(244,235,224)">▄▄</span> <span style="color:rgb(244,235,224)">▀█▀</span>     
+       <span style="color:rgb(244,235,224)">█████</span>  <span style="color:rgb(244,235,224)">█████</span>        Agent <span style="color:rgb(143,185,150)">running</span><span style="color:rgb(195,184,172)"> · power </span><span style="color:rgb(244,235,224)">maintain</span>
+        <span style="color:rgb(244,235,224)">▀███</span>  <span style="color:rgb(244,235,224)">███▀</span>         <span style="color:rgb(195,184,172)">ember help · sudo ember chat · sudo ember scan</span></pre></div>
+        <div class="term" style="margin-top:16px"><div class="bar"><i></i><i></i><i></i><span>sudo ember chat</span></div>
+<pre class="prose"><span class="t-acc">you ›</span> nextcloud has been slow since this morning, can you look?
+<span class="t-acc">▰▰▰▰▰▰▰</span> <span class="t-b">Ember is working</span> <span class="t-dim">· step 4 · journalctl -u php8.3-fpm --since today</span>
+
+<span class="t-acc">▰ <span class="t-b">Ember</span></span>
+PHP-FPM is hitting its worker limit. Since 09:12 the log shows
+"server reached pm.max_children (5)" 214 times, and requests queue
+behind it. Memory is fine (41% used), so there's room for more workers.
+
+- I checked: load, memory, disk, the php-fpm and nginx logs, pool config.
+- Suggested fix: raise pm.max_children to 12 in /etc/php/8.3/fpm/pool.d/www.conf
+  and reload php8.3-fpm [1].
+- At your power level (maintain) editing config needs your approval, so
+  I've proposed it rather than doing it.
+
+[1] man php-fpm.conf › pm.max_children  (/srv/ember-docs/vendors/php-fpm.md)
+<span class="t-dim">  0:21 · 6 step(s)</span>
+
+<span class="t-acc">┌</span> <span class="t-b">Ember wants to run</span> <span class="t-dim">(needs power admin or approval)</span>
+<span class="t-acc">│</span> sed -i 's/^pm.max_children = 5/pm.max_children = 12/' …/www.conf
+<span class="t-acc">└</span> risk: <span class="t-warn">change</span>
+<span class="t-acc">?</span> Run it? <span class="t-dim">[y/N]</span> y</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="background-image:url(/brand/artwork/ember-divider-seam.webp)" aria-hidden="true"></div>
+
+<section class="block" id="what">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">What it does</span><h2>One install, and it starts watching.</h2>
+      <p class="lede">Install the package, run <code>sudo ember init</code>, and start it. Ember learns what normal looks like on your machine and tells you when something drifts.</p></div>
+    <div class="grid"><article class="card"><div class="ico" aria-hidden="true">◉</div><h3>Watches everything</h3><p>Processes, memory, disks, load, services, logins, ports, accounts, scheduled jobs and setuid files, sampled every 30 seconds.</p></article><article class="card"><div class="ico" aria-hidden="true">∿</div><h3>Catches leaks early</h3><p>Fits a trend line to every process's memory over the past hour, so it flags a slow, steady leak before the out-of-memory killer does. It also catches runaway CPU.</p></article><article class="card"><div class="ico" aria-hidden="true">↻</div><h3>Heals within limits</h3><p>Restarts failed services (3 tries a day), tames runaway processes and frees disk space. It only does what its power level allows.</p></article><article class="card"><div class="ico" aria-hidden="true">⛨</div><h3>Patches on your terms</h3><p>Security updates as cautiously or as eagerly as you choose, in your maintenance window, with plain-English patch notes in the report.</p></article><article class="card"><div class="ico" aria-hidden="true">✉</div><h3>Emails you</h3><p>Instant alerts when a human is needed. A nightly report covers what happened, what Ember did, what changed, and what's waiting for you.</p></article><article class="card"><div class="ico" aria-hidden="true">❖</div><h3>Knows Linux</h3><p>Grounded on a documentation library you choose (RAG): man pages, Ubuntu docs, your runbooks. It cites what it used.</p></article></div>
+  </div>
+</section>
+
+<section class="block" id="power" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Power levels</span><h2>You decide how much Ember may do.</h2>
+      <p class="lede">Ember starts read-only. Raise its power one step at a time as you build trust, from watching quietly to top-down control. Pick a level to see what it allows.</p></div>
+    <div class="power">
+      <div class="levels" role="group" aria-label="Power level" id="levels"></div>
+      <div class="allowed" id="allowed" aria-live="polite"></div>
+      <p class="powernote">Change it with <code>sudo ember power maintain</code>. The <b>hard denylist</b> and your <b>locks</b> apply at every level, including full. A request Ember isn't allowed to make on its own becomes a proposal you approve with <code>sudo ember approve ID</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Temperament</span>
+      <h2>Then tune how it behaves.</h2>
+      <p class="lede" style="margin-top:16px">Power sets <em>what</em> Ember may do. Temperament sets <em>how eagerly</em> it does it. Change any setting with <code>sudo ember tune KNOB VALUE</code>.</p>
+      <p class="lede" style="margin-top:16px">Routine work runs on DeepSeek's fast model. When a situation is risky or unclear, Ember calls in the stronger senior model by itself. On capable hardware it can also install a local model as an offline fallback (<code>ember local assess</code> picks one for you).</p>
+    </div>
+    <table class="knobs"><thead><tr><th>Knob</th><th>Values</th></tr></thead><tbody><tr><td>patch</td><td><code>conservative · balanced · aggressive</code><br>Report updates only; install security updates in the maintenance window; or install them as soon as they appear.</td></tr><tr><td>remediation</td><td><code>cautious · balanced · assertive</code><br>Alert only; restart the owning service; or renice, restart, then stop a process that won't behave.</td></tr><tr><td>reboot</td><td><code>never · window · asap</code><br>When kernel updates need a reboot. Requires power admin or full.</td></tr><tr><td>window</td><td><code>03:00-04:30</code><br>Your maintenance window, local time.</td></tr><tr><td>escalate</td><td><code>auto · never · always</code><br>When the fast model hands a decision to the senior model.</td></tr><tr><td>tone</td><td><code>friendly · terse</code><br>How Ember talks to you.</td></tr></tbody></table>
+  </div>
+</section>
+
+<div class="divider" style="background-image:url(/brand/artwork/ember-divider-ceramic.webp)" aria-hidden="true"></div>
+
+<section class="block" id="locks">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Locks</span>
+      <h2>Put parts of the machine out of reach, and prove it.</h2>
+      <p class="lede" style="margin-top:16px"><code>sudo ember lock add /srv/client-data</code> hides a path from Ember at the kernel level. The agent process can't see it, and neither can any command Ember runs, including commands running as root.</p>
+      <ul class="check">
+        <li><b>Verifiable:</b> <code>ember lock verify</code> probes from inside Ember's live sandbox, compares what it sees against a fingerprint of the real data, and writes the result to the audit log.</li>
+        <li><b>Sealed locks</b> for data that must stay unreadable even with full root: Ember confirms it's encrypted (gocryptfs or LUKS) and not unlocked.</li>
+        <li><b>Honest about limits:</b> at admin and full, a hide lock is a strong guardrail, not a mathematical guarantee. When it has to be provable, use sealed.</li>
+      </ul>
+    </div>
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>example output</span></div><pre class="prose"><span class="t-dim">$</span> sudo ember lock verify
+<span class="t-ok">✓</span> Every lock holds, tested live. Attestation written to the audit log.
+
+  <span class="t-ok">■</span> <span class="t-b">/srv/client-data</span> <span class="t-dim">(hide)</span>
+    <span class="t-dim">real contents: 4211 entries, fingerprint 9c1e07a2d4b8f310</span>
+    <span class="t-ok">✓</span> policy refuses commands naming it
+    <span class="t-ok">✓</span> agent process cannot see it <span class="t-dim">— an empty placeholder, real contents hidden</span>
+    <span class="t-ok">✓</span> root commands run by Ember cannot see it <span class="t-dim">— visible but unreadable</span>
+
+  <span class="t-ok">■</span> <span class="t-b">/srv/vault.cipher</span> <span class="t-dim">(sealed)</span>
+    <span class="t-ok">✓</span> sealed: encrypted and not unlocked <span class="t-dim">— gocryptfs ciphertext only</span></pre></div>
+  </div>
+</section>
+
+<section class="block" id="how" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">How it works</span>
+      <h2>The AI can only ask. Deterministic code decides.</h2>
+      <p class="lede" style="margin-top:16px">Ember is split in two. The agent, with the AI, runs as an unprivileged user inside a locked-down systemd unit. Everything it wants to do becomes a request to a small root broker. The broker checks the caller with the kernel, re-reads the policy itself, and runs allowed work in a sandbox.</p>
+      <ul class="check">
+        <li>Read-only commands run on a read-only filesystem, so a misjudged "read" still can't write.</li>
+        <li>Ember can't edit its own config, raise its own power, or approve its own requests.</li>
+        <li>Every request, allowed or refused, is chained into a SHA-256 audit log. <code>ember audit verify</code> names any line that was edited or removed.</li>
+        <li>Written in Go with zero third-party dependencies, so there's no supply chain to trust.</li>
+      </ul>
+    </div>
+    <div class="arch">
+      <div class="box"><h3>ember-agent <small>user "ember" · no root</small></h3><ul><li>monitors → events → first-aid rules</li><li>DeepSeek fast → senior model, with tools</li><li>docs library · nightly report · email</li></ul></div>
+      <div class="pipe">↓ every action is a request over a unix socket ↓</div>
+      <div class="box root"><h3>ember-broker <small>root · small · auditable</small></h3><ul><li>caller uid from the kernel (SO_PEERCRED)</li><li>policy: power · denylist · locks · approvals</li><li>systemd-run sandbox → audit log</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="responsibly">
+  <div class="wrap">
+    <div class="callout">
+      <h3>Use responsibly. Ember is beta software.</h3>
+      <ul>
+        <li><b>Hope for the best, prepare for the worst.</b> Keep backups and test your restore routine before you raise Ember's power.</li>
+        <li>Start on a VM snapshot or a server you can rebuild. Run at <code>observe</code> for a day and read the nightly report.</li>
+        <li>With DeepSeek configured, the commands Ember runs and their output are sent to DeepSeek's API. Lock anything you aren't allowed to share, or use a local model to keep everything on the machine.</li>
+        <li>No tool can stop unknown (zero-day) exploits, and Ember doesn't claim to. It shortens your exposure by patching quickly, and it flags the changes attackers leave behind.</li>
+        <li>Logs can contain text written by attackers. Ember's limits are enforced by code, not by the model, but keep internet-facing servers at maintain or below until you trust it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="open">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Open source &amp; audited</span>
+      <h2>Inspect every line.</h2>
+      <p class="lede" style="margin-top:16px">Ember is MIT-licensed and public on GitHub. Before every release, the security-critical code is reviewed by an AI-assisted audit with the strongest model the project can afford, and by a human. The findings are published.</p>
+      <p style="margin-top:20px"><a class="btn" href="/docs/#audit-record">Read the audit record</a></p>
+    </div>
+    <div class="card">
+      <h3>This release · v0.1.0-beta.1</h3>
+      <p>Status: <b style="color:var(--amber)">beta</b>. Unit tests cover the policy classifier, power levels, audit-chain tamper detection, leak detection and retrieval. The independent AI-assisted audit for this version is <b>pending</b>. See the audit record before relying on it.</p>
+      <p style="margin-top:14px"><a href="/releases/latest/SHA256SUMS">SHA256SUMS</a> · <a href="/releases/latest/">all downloads</a> · amd64 &amp; arm64 · Ubuntu 22.04 / 24.04</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="start">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Get started</span><h2>Four commands.</h2></div>
+    <ol class="steps">
+      <li><h3>Install</h3><code>curl -fsSL https://ember.kituwa.com/install.sh | sudo sh</code><p>Checks the package against published checksums. Starts nothing yet.</p></li>
+      <li><h3>Set up</h3><code>sudo ember init</code><p>DeepSeek key, power level, temperament, email, locks.</p></li>
+      <li><h3>Give it a library</h3><code>sudo ember docs ingest /srv/ember-docs</code><p>Man pages, Ubuntu docs, your runbooks. <a href="/docs/#teaching-ember-linux-the-documentation-library-rag">How</a></p></li>
+      <li><h3>Start</h3><code>sudo ember start</code><p>Then <code>sudo ember chat</code>, or wait for tonight's report.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+  <img src="/brand/logos/ember-lockup-dark.svg" alt="Ember by Kituwa" width="110" height="40">
+  <nav aria-label="Footer">
+    <a href="/docs/">Docs</a><a href="/docs/#ember-security-model">Security model</a><a href="/docs/#audit-record">Audit record</a>
+    <a href="/releases/latest/SHA256SUMS">Checksums</a><a href="https://github.com/CrystalRockMarket/ember">Source (MIT)</a><a href="https://kituwa.com">Kituwa</a>
+  </nav>
+  <p>© 2026 Kituwa · v0.1.0-beta.1 · Beta software, provided without warranty. Keep tested backups.</p>
+</div></footer>
+<script src="/site.js" defer></script>
+<script defer src="https://analytics.kituwa.com/script.js" data-website-id="bdd48e7a-29ff-4121-896d-62e49d690bf4" data-host-url="https://ember.kituwa.com"></script>
+</body>
+</html>

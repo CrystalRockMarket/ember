@@ -1,0 +1,13 @@
+# markup + element-order checks — 20261128T205626Z (UTC)
+/        status=200 first_element_in_body=<kituwa-network>
+/        bar_element=<kituwa-network data-site="site-ember">
+/        same_origin_script=True css_injected_by_js=True
+/docs/   status=200 first_element_in_body=<kituwa-network>
+/docs/   bar_element=<kituwa-network data-site="site-ember">
+/docs/   same_origin_script=True css_injected_by_js=True
+404      status=404 branded_title=True has_bar=True
+asset /assets/kituwa-network/v5/network.js         status=200 type=application/javascript; charset=utf-8 bytes=64042
+asset /assets/kituwa-network/v5/network.css        status=200 type=text/css bytes=21483
+asset /site.css                                    status=200 type=text/css bytes=16999
+asset /site.js                                     status=200 type=application/javascript; charset=utf-8 bytes=4593
+asset /brand/icons/favicon.ico                     status=200 type=image/x-icon bytes=15086

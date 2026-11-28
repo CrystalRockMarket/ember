@@ -1,0 +1,42 @@
+# private-root isolation and cache policy — 20261128T205631Z (UTC)
+
+/ember.kituwa.com-private/index.html                       status=404
+/../ember.kituwa.com-private/index.html                    status=400
+/admin/../index.html                                       status=200
+/%2e%2e/ember.kituwa.com-private/index.html                status=400
+/admin/index.html                                          status=302
+/releases/latest/../../ember.kituwa.com-private/index.html status=404
+/.well-known/../ember.kituwa.com-private/                  status=404
+
+# admin page content must not appear anywhere public:
+no admin content in public index
+
+# cache + security headers
+-- /releases/latest/SHA256SUMS
+   HTTP/2 200 
+   content-type: application/octet-stream
+   cache-control: no-cache
+-- /install.sh
+   HTTP/2 200 
+   content-type: text/plain; charset=utf-8
+   cache-control: no-cache
+-- /
+   HTTP/2 200 
+   content-type: text/html; charset=utf-8
+   strict-transport-security: max-age=31536000
+   x-content-type-options: nosniff
+   referrer-policy: strict-origin-when-cross-origin
+   x-frame-options: SAMEORIGIN
+   content-security-policy: default-src 'self'; script-src 'self' https://analytics.kituwa.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com; font-src 'self'; connect-src 'self' https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com https://sponsor.kituwa.com https://network.kituwa.com https://finance.kituwa.com; frame-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+-- /assets/kituwa-network/v5/network.js
+   HTTP/2 200 
+   content-type: application/javascript; charset=utf-8
+   cache-control: public, max-age=2592000, immutable
+
+# certificate
+subject=CN = ember.kituwa.com
+issuer=C = US, O = Let's Encrypt, CN = YE1
+notBefore=Nov 28 19:56:49 2026 GMT
+notAfter=Feb 26 19:56:48 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:ember.kituwa.com

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Ember by Kituwa</title>
+<meta name="description" content="Install, configure and operate Ember, the AI systems administrator for Ubuntu Server.">
+<link rel="canonical" href="https://ember.kituwa.com/docs/">
+<link rel="icon" href="/brand/icons/favicon.ico" sizes="any">
+<link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#171817">
+<meta property="og:title" content="Ember by Kituwa">
+<meta property="og:description" content="Install, configure and operate Ember, the AI systems administrator for Ubuntu Server.">
+<meta property="og:url" content="https://ember.kituwa.com/docs/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ember.kituwa.com/brand/artwork/ember-social-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ember by Kituwa logo on a charcoal background">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<kituwa-network data-site="site-ember"><a href="https://hub.kituwa.com/network/">Kituwa Network · Our other sites</a></kituwa-network>
+<script type="module" defer src="/assets/kituwa-network/v5/network.js"></script>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" class="ember-motion " data-state="idle" role="img" aria-label="Ember"><g class="ember-mark"><g class="ember-walls"><path class="ember-wall" style="--wall-index:0" d="M432 98 Q627 32 821 98 Q844 108 831 136 L765 280 Q756 301 735 301 H519 Q497 301 487 279 L422 137 Q408 108 432 98Z"/><path class="ember-wall" style="--wall-index:1" d="M878 161 Q893 135 919 151 Q1063 253 1140 426 Q1151 457 1121 467 L961 513 Q940 519 925 502 L802 336 Q790 320 801 299Z"/><path class="ember-wall" style="--wall-index:2" d="M970 549 L1138 514 Q1169 508 1173 539 Q1192 729 1094 900 Q1079 924 1056 911 L909 806 Q891 794 896 773 L945 574 Q951 554 970 549Z"/><path class="ember-wall" style="--wall-index:3" d="M847 834 Q867 823 884 838 L1023 950 Q1043 970 1026 991 Q888 1134 681 1174 Q650 1179 650 1152 L647 961 Q647 945 663 936Z"/><path class="ember-wall" style="--wall-index:4" d="M407 835 L592 936 Q609 945 609 964 L605 1151 Q602 1178 575 1174 Q368 1138 226 991 Q210 972 227 951 L366 838 Q387 823 407 835Z"/><path class="ember-wall" style="--wall-index:5" d="M116 514 L285 549 Q303 553 308 573 L357 773 Q362 794 344 807 L203 910 Q178 923 162 899 Q65 730 81 541 Q84 509 116 514Z"/><path class="ember-wall" style="--wall-index:6" d="M335 152 Q361 135 375 160 L453 299 Q464 319 452 337 L326 503 Q313 520 291 513 L131 467 Q101 458 113 426 Q194 255 335 152Z"/></g><path class="ember-prompt" d="M460 519Q474 501 492 513L605 596Q624 613 605 631L492 713Q474 727 460 709Q447 692 464 678L553 613L464 549Q447 536 460 519ZM648 679H780A22 22 0 0 1 780 723H648A22 22 0 0 1 648 679Z"/></g></svg> Ember <small>BY KITUWA</small></a>
+  <span class="pill" title="Beta: use on servers you can rebuild">Beta</span>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="/#how">How it works</a>
+    <a class="hide-sm" href="/#power">Power</a>
+    <a class="hide-sm" href="/#locks">Locks</a>
+    <a href="/docs/">Docs</a>
+    <a href="https://github.com/CrystalRockMarket/ember">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="docs-hero"><div class="wrap"><span class="eyebrow">Documentation · v0.1.0-beta.1</span><h1>Ember docs</h1>
+<p class="lede" style="margin-top:14px">Install it, give it a library, choose its power, and know exactly what it can and can't do.</p></div></section>
+<div class="wrap docs">
+  <aside class="toc" aria-label="Contents"><b>Start</b><a href="#quick-start-testing-ember-today">Quick start: testing Ember today</a><a href="#command-reference">Command reference</a><b>Control</b><a href="#power-temperament-and-locks">Power, temperament and locks</a><b>Knowledge</b><a href="#teaching-ember-linux-the-documentation-library-rag">Teaching Ember Linux: the documentation library (RAG)</a><b>Security</b><a href="#ember-security-model">Ember security model</a><a href="#audit-record">Audit record</a><b>Project</b><a href="#getting-ember-into-apt">Getting Ember into apt</a><b>Download</b><a href="/releases/latest/">Releases &amp; checksums</a><a href="https://github.com/CrystalRockMarket/ember">Source on GitHub</a></aside>
+  <article class="prose"><section><h1 id="quick-start-testing-ember-today">Quick start: testing Ember today</h1>
+<p>Use a VM or a server you can rebuild. <strong>Take a snapshot first.</strong></p>
+<h2 id="1-install">1. Install</h2>
+<p>From the release files (the <code>.deb</code> for your CPU):</p>
+<pre><code class="language-sh">sudo apt install ./ember_0.1.0~beta1_amd64.deb
+</code></pre>
+<p>Or from the website once it's live:</p>
+<pre><code class="language-sh">curl -fsSL https://ember.kituwa.com/install.sh | sudo sh
+</code></pre>
+<p>The package creates the <code>ember</code> system user, installs <code>ember-agent</code> and <code>ember-broker</code>, and <strong>starts nothing</strong> until you've set it up.</p>
+<h2 id="2-set-up">2. Set up</h2>
+<pre><code class="language-sh">sudo ember init
+</code></pre>
+<p>You'll be asked for:</p>
+<ul>
+<li>your <strong>DeepSeek API key</strong> (stored in <code>/etc/ember/secrets.env</code>, root:ember 0640);</li>
+<li>the <strong>power level</strong>. Start with <code>observe</code>;</li>
+<li><strong>temperament</strong>: how eagerly to patch and how firmly to handle misbehaving processes;</li>
+<li><strong>email</strong>: your SMTP server (STARTTLS on 587, TLS on 465, or a local relay), who to send to, and when to send the nightly report;</li>
+<li><strong>paths to lock</strong>: anything Ember must never see.</li>
+</ul>
+<p>It sends a test email and starts Ember if you say so.</p>
+<pre><code class="language-sh">ember status
+sudo ember lock verify      # if you locked anything
+sudo ember scan                  # a full health and security sweep, right now
+sudo ember chat                  # talk to it
+</code></pre>
+<h2 id="3-give-it-a-library">3. Give it a library</h2>
+<pre><code class="language-sh">sudo ember docs ingest /srv/ember-docs /usr/share/man
+</code></pre>
+<p>See <a href="#teaching-ember-linux-the-documentation-library-rag">RAG-GUIDE.md</a>.</p>
+<h2 id="4-watch-it-work">4. Watch it work</h2>
+<pre><code class="language-sh">journalctl -fu ember-agent          # live log
+ember events                        # what it noticed
+sudo ember audit tail               # every action it asked for, and the verdict
+ember report                        # today's report, now
+</code></pre>
+<h2 id="5-make-trouble-on-purpose">5. Make trouble on purpose</h2>
+<p>Each scenario exercises one detector. Raise power to <code>maintain</code> for the self-healing ones: <code>sudo ember power maintain</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Try</th>
+<th>What Ember should do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo systemctl kill -s KILL cron</code> (or any service with <code>Restart=no</code>)</td>
+<td>notices the failed unit within 5 min; at <code>maintain</code> restarts it (max 3/day)</td>
+</tr>
+<tr>
+<td><code>yes &gt; /dev/null &amp;</code></td>
+<td>after <code>cpu_runaway_minutes</code> flags a runaway process; at <code>maintain</code> renices it</td>
+</tr>
+<tr>
+<td>the leak script below</td>
+<td>after the leak window, flags a steady memory leak (+MB/h with fit quality)</td>
+</tr>
+<tr>
+<td><code>fallocate -l 20G /var/tmp/big</code> (size to push past 95%)</td>
+<td>disk critical; at <code>maintain</code> cleans apt cache and trims the journal, then emails you</td>
+</tr>
+<tr>
+<td><code>python3 -m http.server 8099 &amp;</code></td>
+<td>on the next drift check (every 6 h, or now with <code>sudo ember scan</code>) reports a new listening socket</td>
+</tr>
+<tr>
+<td><code>sudo useradd -m testuser -s /bin/bash</code></td>
+<td>flags a new login-capable account (high)</td>
+</tr>
+<tr>
+<td><code>echo '* * * * * root true' \| sudo tee /etc/cron.d/test</code></td>
+<td>flags new persistence</td>
+</tr>
+</tbody>
+</table>
+<p>Leak script (grows ~10 MB every 20 s, about 1.8 GB/h; stop it with Ctrl-C):</p>
+<pre><code class="language-sh">python3 - &lt;&lt;'PY'
+import time
+hog = []
+while True:
+    hog.append(b'x' * 10_000_000)   # touched memory, so RSS really grows
+    time.sleep(20)
+PY
+</code></pre>
+<p>For faster tests, shorten the windows temporarily in <code>/etc/ember/ember.toml</code> and run <code>sudo ember reload</code>:</p>
+<pre><code class="language-toml">[watch]
+cpu_runaway_minutes = 1
+leak_window_minutes = 10
+leak_mb_per_hour = 20
+</code></pre>
+<p>Clean up afterwards (<code>kill %1</code>, <code>rm /var/tmp/big</code>, <code>sudo userdel -r testuser</code>, <code>sudo rm /etc/cron.d/test</code>).</p>
+<h2 id="6-approvals">6. Approvals</h2>
+<p>At <code>advise</code> (or for destructive actions at <code>admin</code>), Ember queues proposals instead of acting:</p>
+<pre><code class="language-sh">ember pending
+sudo ember approve 3
+sudo ember reject 4
+</code></pre>
+<p>In <code>sudo ember chat</code>, Ember shows a box with the exact command, why it wants it, and the risk, then asks <code>Run it? [y/N]</code>.</p>
+<h2 id="7-turning-it-off">7. Turning it off</h2>
+<pre><code class="language-sh">sudo ember stop                # stop both services
+sudo apt remove ember          # uninstall (config kept)
+sudo apt purge ember           # remove config and state (the audit log in /var/log/ember is kept)
+</code></pre>
+<h2 id="dev-mode-no-root-no-systemd">Dev mode (no root, no systemd)</h2>
+<p>To hack on Ember itself:</p>
+<pre><code class="language-sh">make dev                                   # builds and sets up under ./.dev
+EMBER_ROOT=$PWD/.dev ./ember scan
+EMBER_ROOT=$PWD/.dev ./ember chat
+</code></pre>
+<p>In dev mode, commands run <strong>without</strong> the sandbox, and Ember says so in the audit log.</p></section>
+<section><h1 id="command-reference">Command reference</h1>
+<pre><code>sudo ember init | start | stop | restart | reload
+ember status | chat | ask &quot;…&quot; | scan [--deep]
+ember power [LEVEL] · ember tune [KNOB VALUE]
+ember lock list | add PATH [--sealed] | remove PATH | verify
+ember pending · sudo ember approve|reject ID
+ember docs ingest DIR… | search &quot;…&quot; | stats
+ember local assess | install [MODEL]
+ember events [--today] · ember report [--send] · ember audit tail|verify · ember mail test
+ember demo
+</code></pre>
+<p>Every command takes <code>--plain</code> for no colour or animation. <code>NO_COLOR</code>, <code>EMBER_NO_ANIM=1</code> and <code>EMBER_THEME=light</code> are honoured.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/ember/ember.toml</code></td>
+<td>configuration (documented inline)</td>
+</tr>
+<tr>
+<td><code>/etc/ember/secrets.env</code></td>
+<td>DeepSeek key, SMTP password (root:ember 0640)</td>
+</tr>
+<tr>
+<td><code>/etc/ember/locks.conf</code></td>
+<td>locked paths</td>
+</tr>
+<tr>
+<td><code>/var/lib/ember/</code></td>
+<td>events, reports, docs library, baseline, proposals</td>
+</tr>
+<tr>
+<td><code>/var/log/ember/audit.jsonl</code></td>
+<td>hash-chained audit log</td>
+</tr>
+</tbody>
+</table></section>
+<section><h1 id="power-temperament-and-locks">Power, temperament and locks</h1>
+<p>Ember's behaviour is set by three independent dials:</p>
+<ul>
+<li><strong>Power</strong>: <em>what</em> Ember may change.</li>
+<li><strong>Temperament</strong>: <em>how eagerly</em> it uses that power.</li>
+<li><strong>Locks</strong>: <em>where</em> it may never look.</li>
+</ul>
+<h2 id="power-levels-in-detail">Power levels in detail</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th style="text-align: center;">observe</th>
+<th style="text-align: center;">advise</th>
+<th style="text-align: center;">maintain</th>
+<th style="text-align: center;">admin</th>
+<th style="text-align: center;">full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read-only commands, logs, files (outside locks)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Restart / reload / start a service</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Stop a service</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>TERM / renice a process (not protected)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>KILL a process</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td><code>apt-get clean</code>, journal trim</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Install security updates</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓¹</td>
+<td style="text-align: center;">✓¹</td>
+<td style="text-align: center;">✓¹</td>
+</tr>
+<tr>
+<td>Full <code>apt upgrade</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Arbitrary changing commands</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Destructive commands (rm -r, dd, purge, firewall reset, docker prune…)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Reboot</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">ask</td>
+<td style="text-align: center;">✓²</td>
+<td style="text-align: center;">✓²</td>
+</tr>
+<tr>
+<td>Hard denylist (see SECURITY.md)</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>Anything touching a locked path</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ask</strong> means the action is queued as a proposal (<code>ember pending</code>) or, in <code>sudo ember chat</code>, shown to you for a yes/no. At <code>observe</code>, nothing is proposed. Changes are refused and explained.</p>
+<p>¹ Subject to <code>patch_aggression</code>: <code>conservative</code> always asks.
+² Subject to <code>reboot</code>: <code>never</code> asks; <code>window</code> only inside the maintenance window; <code>asap</code> any time.</p>
+<p>Protected processes (<code>protected_processes</code> in the config: <code>systemd</code>, <code>sshd</code>, <code>journald</code>, <code>dbus</code>, Ember itself, <code>containerd</code>, <code>dockerd</code>…) are never signalled or reniced.</p>
+<h2 id="temperament-in-detail">Temperament in detail</h2>
+<p><strong>patch_aggression</strong>
+- <code>conservative</code>: lists pending updates in the report; never installs.
+- <code>balanced</code>: installs <strong>security</strong> updates once a day inside the maintenance window (uses <code>unattended-upgrade</code> when present).
+- <code>aggressive</code>: installs security updates within ~2 hours of them appearing.
+- Ember never upgrades <strong>itself</strong>. Its own files are read-only inside its sandbox, so it holds the <code>ember</code> package during upgrades. Update Ember yourself with <code>sudo apt upgrade</code>.</p>
+<p><strong>remediation</strong> applies to Ember's built-in first-aid rules, which run before any AI involvement:
+- <code>cautious</code>: only failed services are restarted, plus disk clean-up at critical levels. Everything else is alert-only.
+- <code>balanced</code>: a leaking or memory-exhausting process gets its <strong>owning systemd service</strong> restarted. Runaway CPU gets reniced.
+- <code>assertive</code>: as balanced. A process with no service owner may be sent TERM, and a runaway that persists across two checks gets its service restarted (or TERM).</p>
+<p><strong>Failed services</strong> are restarted at most 3 times in 24 hours. After that, Ember leaves the service for you and says so.</p>
+<p><strong>reboot</strong>: <code>never</code> · <code>window</code> · <code>asap</code>. Needs power <code>admin</code> or <code>full</code>.</p>
+<p><strong>escalate</strong>: <code>auto</code> lets the fast model call the senior model when it judges the situation risky or unclear. Critical events always go to the senior model. <code>never</code> and <code>always</code> do what they say.</p>
+<p><strong>tone</strong>: <code>friendly</code> or <code>terse</code>.</p>
+<h2 id="locks">Locks</h2>
+<pre><code class="language-sh">sudo ember lock add /srv/client-data
+sudo ember lock add /srv/vault --sealed
+sudo ember lock list
+sudo ember lock verify
+sudo ember lock remove /srv/client-data
+</code></pre>
+<ul>
+<li>Paths are canonicalised (symlinks resolved), so a different spelling can't dodge the lock.</li>
+<li>System directories that Ember or the OS needs (<code>/</code>, <code>/etc</code>, <code>/usr</code>, <code>/var</code>, <code>/var/lib/ember</code>…) can't be locked. Lock a subdirectory instead.</li>
+<li>Adding or removing a lock restarts the agent so its mount namespace updates, then runs <code>verify</code>.</li>
+</ul>
+<h3 id="sealed">Sealed locks (encryption)</h3>
+<p>For data that must stay unreadable even to full root:</p>
+<pre><code class="language-sh">sudo apt install gocryptfs
+sudo gocryptfs -init /srv/vault.cipher
+sudo mkdir /srv/vault &amp;&amp; sudo gocryptfs /srv/vault.cipher /srv/vault   # work with plaintext
+sudo fusermount -u /srv/vault                                         # done: unmount
+sudo ember lock add /srv/vault.cipher --sealed
+sudo ember lock verify          # checks: ciphertext only, plaintext not mounted
+</code></pre>
+<p>Or with a LUKS device: <code>sudo ember lock add /dev/sdb1 --sealed</code>. Verification fails while the device is open. Keep the passphrase or key file <strong>off this server</strong>.</p></section>
+<section><h1 id="teaching-ember-linux-the-documentation-library-rag">Teaching Ember Linux: the documentation library (RAG)</h1>
+<h2 id="first-the-right-words">First, the right words</h2>
+<p>You're not <strong>training</strong> DeepSeek. Training (and its smaller cousin, <strong>fine-tuning</strong>) changes a model's internal weights. That's expensive and slow, it goes stale, and it can't tell you where an answer came from.</p>
+<p>What Ember does is <strong>RAG: retrieval-augmented generation.</strong> The usual verbs are:</p>
+<ul>
+<li><strong>ingesting</strong> or <strong>indexing</strong> documents: splitting them into passages and building a search index;</li>
+<li><strong>retrieval</strong>: finding the passages most relevant to the current problem;</li>
+<li><strong>grounding</strong>: handing those passages to the model as context, so its answer is based on <em>your</em> documents. It cites them as <code>[1]</code>, <code>[2]</code> with file paths.</li>
+</ul>
+<p>So the accurate sentence is: <em>"I indexed a Linux documentation library, and Ember grounds DeepSeek on it with RAG."</em></p>
+<p>Why this beats fine-tuning for a sysadmin:</p>
+<ul>
+<li>You can update it in seconds (re-ingest), with no training runs.</li>
+<li>Answers can point to their source, so you can check them.</li>
+<li>Your own runbooks become first-class knowledge the day you write them.</li>
+<li>It works the same with DeepSeek or a small local model.</li>
+</ul>
+<h2 id="how-embers-library-works">How Ember's library works</h2>
+<ol>
+<li><code>ember docs ingest</code> walks your folders and reads <code>.md .txt .rst .adoc .org .html</code>, man pages (<code>.1</code>–<code>.8</code>, including <code>.gz</code>) and extensionless text files. It skips <code>copyright</code>, <code>changelog*</code> and <code>license*</code> noise.</li>
+<li>Each document is split at its headings into passages of about 300 words, with a 40-word overlap so nothing is cut mid-thought. Each passage keeps its heading ("man systemd.service › RESTART").</li>
+<li>Passages go into a <strong>BM25</strong> keyword index. BM25 is the classic search-engine ranking, and it's ideal for sysadmin text, where exact names like <code>StartLimitBurst</code>, <code>/etc/fstab</code> or <code>ss -tlnp</code> matter most. Paths and flags are indexed whole <em>and</em> by their parts.</li>
+<li><strong>Optional:</strong> if you run a local embedding model (<code>nomic-embed-text</code> through Ollama), each passage also gets a meaning vector. Searches then blend keyword and semantic results (reciprocal rank fusion). This helps with vague questions ("why is my box slow at night?").</li>
+<li>The index is saved to <code>/var/lib/ember/docs/index.gob.gz</code>. When the model calls its <code>search_docs</code> tool, Ember returns the top passages (6 by default, <code>rag.top_k</code>) with their source paths.</li>
+</ol>
+<h2 id="step-1-collect">Step 1: collect</h2>
+<p>Put everything under one folder, e.g. <code>/srv/ember-docs/</code>, in sub-folders by source:</p>
+<pre><code>/srv/ember-docs/
+├── runbooks/        ← your own notes. The most valuable thing you can add.
+├── ubuntu-server/   ← Ubuntu Server documentation
+├── debian-handbook/ ← The Debian Administrator's Handbook (HTML)
+├── vendors/         ← nginx, PostgreSQL, Docker, Nextcloud, Plex... whatever you run
+└── security/        ← Ubuntu security notices you care about, CIS notes, hardening guides
+</code></pre>
+<p>Good sources:</p>
+<ul>
+<li><strong>The server's own man pages</strong>: <code>/usr/share/man</code>. Ingest them directly. They match the exact versions installed, which beats anything from the web.</li>
+<li><strong>Ubuntu Server documentation</strong>: Canonical publishes it online and keeps its source on GitHub. Clone or mirror it.</li>
+<li><strong>The Debian Administrator's Handbook</strong>: free to download as HTML or EPUB (convert EPUB with pandoc).</li>
+<li><strong>The Arch Wiki</strong>: superb depth, but Arch-specific in places (package names, paths). Use it for concepts like systemd, networking and filesystems.</li>
+<li><strong>Upstream docs</strong> for every service you host. Most are Markdown or HTML in their Git repos.</li>
+<li><strong>Your runbooks and post-mortems.</strong> Ember gets genuinely <em>yours</em> through these: "how we restore Nextcloud", "the Plex transcoder fills /tmp", client-specific quirks.</li>
+</ul>
+<p>Respect licences: mirroring docs for private use on your own server is generally fine, but check before you redistribute a bundled library to customers.</p>
+<h2 id="step-2-convert-to-text">Step 2: convert to text</h2>
+<p>Ember reads text formats directly. For everything else:</p>
+<pre><code class="language-sh">sudo apt install poppler-utils pandoc        # pdftotext, pandoc
+pdftotext -layout guide.pdf guide.txt        # PDFs
+pandoc book.epub -t gfm -o book.md           # EPUB, DOCX → Markdown
+wget --mirror --convert-links --no-parent --adjust-extension https://example.org/docs/   # a docs website → HTML
+</code></pre>
+<p>HTML is fine as-is. Ember strips tags, scripts and styles and keeps the headings.</p>
+<h2 id="step-3-ingest">Step 3: ingest</h2>
+<pre><code class="language-sh">sudo ember docs ingest /srv/ember-docs /usr/share/man
+</code></pre>
+<p>You'll see the ring fill as it scans, reads and saves. A few thousand files take seconds. Ember remembers the folders, so after adding documents you only run:</p>
+<pre><code class="language-sh">sudo ember docs ingest          # rebuild from the same folders
+ember docs stats
+</code></pre>
+<h2 id="step-4-test-it-like-a-librarian">Step 4: test it like a librarian</h2>
+<p>Write down 20 real questions from your own work and run each one:</p>
+<pre><code class="language-sh">ember docs search &quot;limit how often a crashing service restarts&quot;
+ember docs search &quot;find what is listening on port 8080&quot;
+ember docs search &quot;rotate nginx logs daily keep 14&quot;
+</code></pre>
+<p>If the right passage isn't in the top 3, the fix is nearly always <strong>better documents, not a better model</strong>:</p>
+<ul>
+<li>Add the missing doc, or write a two-paragraph runbook that uses the words <em>you</em> use.</li>
+<li>Give runbook sections specific headings: <code>## nginx: 502 Bad Gateway after PHP-FPM upgrade</code>.</li>
+<li>Include exact error messages, unit names, paths and commands. Those are what keyword search matches on.</li>
+<li>One topic per section. Long mixed pages retrieve poorly.</li>
+</ul>
+<p>Then ask Ember directly and check it cites the passage:</p>
+<pre><code class="language-sh">sudo ember ask &quot;nginx returns 502 after the PHP upgrade, what should I check?&quot;
+</code></pre>
+<h2 id="step-5-optional-semantic-search">Step 5 (optional): semantic search</h2>
+<pre><code class="language-sh">ember local assess              # see what this hardware can run
+sudo ember local install        # installs Ollama + recommended model + nomic-embed-text
+sudo ember docs ingest          # rebuild with embeddings
+</code></pre>
+<p>This needs a few hundred MB of RAM while indexing and searching, so it's worth it on a machine with 8 GB or more. Keyword search alone is already strong for Linux docs.</p>
+<h2 id="keeping-it-fresh">Keeping it fresh</h2>
+<ul>
+<li>Re-ingest after adding docs. A weekly cron on your own account is fine, e.g. <code>sudo ember docs ingest</code>.</li>
+<li>When Ember solves something new in <code>sudo ember chat</code>, ask it to write a runbook entry, review it, and save it to <code>runbooks/</code>. That's how the library learns from your servers.</li>
+</ul>
+<h2 id="where-fine-tuning-would-make-sense">Where fine-tuning <em>would</em> make sense</h2>
+<p>Only if you need a model to adopt a very specific output style or skill that prompting and retrieval can't produce, and you have hundreds of high-quality examples. For "know Linux and know my systems", RAG is the right tool.</p></section>
+<section><h1 id="ember-security-model">Ember security model</h1>
+<p>Ember gives an AI the ability to act on a server. This document explains what stops it from doing the wrong thing, and what does <strong>not</strong>. Read it before raising Ember above <code>observe</code>.</p>
+<blockquote>
+<p><strong>Hope for the best, prepare for the worst.</strong> No safeguard here replaces backups you have actually restored from. Start on a VM snapshot, read a few nightly reports, then raise the power level one step at a time.</p>
+</blockquote>
+<h2 id="design-principles">Design principles</h2>
+<ol>
+<li><strong>The model is never the security boundary.</strong> Every decision about what may run is made by deterministic code (the <code>policy</code> package) in a separate root process (the broker), not by the AI. A confused or manipulated model can only <em>ask</em>.</li>
+<li><strong>Least privilege by default.</strong> Ember installs at <code>observe</code> (read-only).</li>
+<li><strong>The agent cannot promote itself.</strong> Its config, its locks, its binary, its units and its audit log are all outside its reach.</li>
+<li><strong>Everything is recorded.</strong> Every request, allowed, refused or queued, goes into a hash-chained audit log.</li>
+<li><strong>Small and dependency-free.</strong> Go standard library only, so there is no third-party supply chain to trust.</li>
+</ol>
+<h2 id="components-and-privileges">Components and privileges</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Runs as</th>
+<th>Can</th>
+<th>Cannot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ember-agent</code></td>
+<td>user <code>ember</code>, <code>NoNewPrivileges</code>, empty capability set, <code>ProtectSystem=strict</code></td>
+<td>read <code>/proc</code>, logs (groups <code>adm</code>, <code>systemd-journal</code>), its own state in <code>/var/lib/ember</code>; talk to the broker</td>
+<td>write anywhere else, see <code>/root</code>, <code>/etc/shadow</code> or your locked paths, gain privileges</td>
+</tr>
+<tr>
+<td><code>ember-broker</code></td>
+<td>root</td>
+<td>evaluate requests and run allowed ones in a sandbox</td>
+<td>accept approvals from anyone but root; run anything unsandboxed (it refuses if <code>systemd-run</code> is unavailable)</td>
+</tr>
+<tr>
+<td><code>ember</code> CLI</td>
+<td>you</td>
+<td>with <code>sudo</code>: approve proposals, change power, manage locks</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The broker identifies callers with <code>SO_PEERCRED</code> (kernel-supplied uid), and accepts only root and <code>ember</code>. A request's <code>approved</code> flag is honoured <strong>only</strong> when the caller is root. The broker re-reads <code>/etc/ember/ember.toml</code> and <code>locks.conf</code> on every request, so the agent can't feed it a different policy.</p>
+<h2 id="the-command-sandbox">The command sandbox</h2>
+<p>Every command Ember runs goes through <code>systemd-run</code> as a transient unit:</p>
+<ul>
+<li><strong>Read-only commands</strong> (classified from an allowlist of commands and arguments) get <code>ProtectSystem=strict</code>, <code>ProtectHome=read-only</code>, <code>PrivateDevices</code>, <code>PrivateTmp</code>, <code>ProtectKernelTunables/Modules</code>, <code>ProtectClock</code>, <code>NoNewPrivileges</code> and a capability set reduced to <code>CAP_DAC_READ_SEARCH</code>. A system-call filter blocks mount, reboot, module, swap, raw I/O, clock and signal syscalls. If the classifier is ever wrong about a command being read-only, the kernel still won't let it write.</li>
+<li><strong>Changing commands</strong> see <code>/etc/ember</code>, <code>/usr/bin/ember</code>, <code>/var/lib/ember</code>, <code>/var/log/ember</code> and Ember's unit files <strong>read-only</strong>. Below <code>full</code>, they also lose <code>CAP_SYS_ADMIN</code>, <code>CAP_SYS_MODULE</code>, <code>CAP_SYS_RAWIO</code>, <code>CAP_SYS_BOOT</code> and friends, and the mount/module/reboot syscalls.</li>
+<li><strong>All commands</strong> have your locked paths (and, by default, <code>/etc/shadow</code>, <code>/etc/gshadow</code>, SSH host keys and Ember's own secrets) replaced by an inaccessible placeholder through <code>InaccessiblePaths=</code>.</li>
+<li>Every command has a hard runtime limit.</li>
+</ul>
+<h2 id="the-hard-denylist-every-power-level-approval-or-not">The hard denylist (every power level, approval or not)</h2>
+<p>Wiping or formatting disks, <code>rm -rf /</code>, fork bombs, editing Ember's config, binary or services, stopping Ember, <code>systemd-run</code>, <code>nsenter</code>, <code>unshare</code>, <code>chroot</code>, raw D-Bus calls, changing the root password, and touching SSH host keys. Commands that <em>write</em> to cron, sudoers, systemd unit directories, <code>authorized_keys</code> or the audit log are also refused. Those are the routes by which code could run outside Ember's sandbox or erase its record. See <code>internal/policy/classify.go</code>.</p>
+<h2 id="locks-what-they-guarantee">Locks: what they guarantee</h2>
+<table>
+<thead>
+<tr>
+<th>Lock</th>
+<th>Enforced by</th>
+<th>Holds against</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hide</code></td>
+<td>kernel mount namespaces (<code>InaccessiblePaths=</code>) on the agent unit and on every sandboxed command</td>
+<td>the agent process; every command Ember runs at <code>observe</code>–<code>maintain</code> (they can't run arbitrary commands at all); at <code>admin</code>/<code>full</code>, every command Ember runs <strong>directly</strong></td>
+<td>At <code>admin</code>/<code>full</code>, Ember can change system configuration. The denylist blocks the known ways to get code running outside the sandbox (cron, systemd units, sudoers, <code>systemd-run</code>, <code>at</code>), but a sufficiently creative root-level command could still find another. Treat <code>hide</code> as a strong guardrail, not a mathematical guarantee, at those levels.</td>
+</tr>
+<tr>
+<td><code>sealed</code></td>
+<td>encryption</td>
+<td>everything, including full root</td>
+<td>The data is only safe while it stays encrypted. Ember verifies that the cipher directory or LUKS device is <strong>not unlocked</strong>. Keep the key off the server.</td>
+</tr>
+</tbody>
+</table>
+<p><code>sudo ember lock verify</code> proves each lock from independent angles:</p>
+<ol>
+<li>Ember's policy refuses commands that name the path.</li>
+<li>A probe runs <strong>inside the live agent's mount namespace, as the agent's user</strong> (via <code>nsenter</code>) and confirms it can't read the real contents.</li>
+<li>A probe runs <strong>through the real command sandbox, as root</strong>, and confirms the same.</li>
+<li>For sealed locks, it confirms the data is ciphertext and the plaintext isn't mounted or opened.</li>
+</ol>
+<p>The real contents are fingerprinted (SHA-256 of names / first 64 KiB) outside the sandbox and compared with what each probe sees. Results, with fingerprints, are written to the audit log. If a check can't be run live (e.g. the agent is stopped), the lock is reported as <em>configured, not live-tested</em>, never as proven.</p>
+<h2 id="the-audit-log">The audit log</h2>
+<p><code>/var/log/ember/audit.jsonl</code> is written only by root (the broker and CLI). Each entry includes the SHA-256 of the previous entry. <code>ember audit verify</code> recomputes the chain and names the first line that was edited or removed. This makes tampering <strong>evident</strong>, not impossible. A root attacker could rewrite the entire file consistently. Ship the log off-box (e.g. with rsyslog or your log stack) if you need stronger guarantees.</p>
+<h2 id="prompt-injection">Prompt injection</h2>
+<p>Ember reads logs, file contents and command output. All of these can contain text written by an attacker (for example a crafted username in an SSH log line) that tries to instruct the model. Mitigations:</p>
+<ul>
+<li>Policy enforcement is independent of the model, so injected instructions can't exceed the power level, the denylist or the locks.</li>
+<li>The system prompt tells the model to treat signs of compromise as evidence to report, not to "clean up".</li>
+<li>On internet-facing servers, stay at <code>observe</code>, <code>advise</code> or <code>maintain</code> until you've watched Ember's behaviour for a while.</li>
+</ul>
+<h2 id="data-leaving-the-machine">Data leaving the machine</h2>
+<p>With DeepSeek configured, Ember sends prompts containing command output, log excerpts and process lists to <code>api.deepseek.com</code>. Don't let Ember read data you aren't allowed to send to a third party. Lock those paths, or set <code>prefer_local = true</code> with a local Ollama model so nothing leaves the server. Emails go only to your SMTP server.</p>
+<h2 id="zero-days">Zero-days</h2>
+<p>No tool can promise protection against unknown vulnerabilities, and Ember doesn't. It shortens your exposure by installing security updates quickly (per <code>patch_aggression</code>). It also raises the alarm on what exploitation usually leaves behind: new accounts, new setuid binaries, new persistence (cron, units, sudo rules), new listening ports, brute-force bursts.</p>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
+<p>Please report privately through <strong>GitHub Security Advisories</strong> on <code>CrystalRockMarket/ember</code> ("Report a vulnerability"). Don't open a public issue. You'll get an acknowledgement within 72 hours.</p></section>
+<section><h1 id="audit-record">Audit record</h1>
+<p>Ember promises three things about its code:</p>
+<ol>
+<li><strong>Open source.</strong> Everything is MIT-licensed and public at <code>github.com/CrystalRockMarket/ember</code>.</li>
+<li><strong>Inspectable.</strong> Go standard library only, no third-party modules, no generated code, no binary blobs. Release binaries are built with <code>-trimpath</code> by <code>scripts/build-release.sh</code> from the tagged source, and <code>SHA256SUMS</code> is published alongside them.</li>
+<li><strong>Audited.</strong> Before each release, the security-relevant code (<code>internal/policy</code>, <code>internal/broker</code>, <code>internal/locks</code>, <code>internal/audit</code>, the systemd units and the maintainer scripts) is reviewed by an AI-assisted audit using the strongest model the project can afford, and by a human. Findings and fixes are recorded below.</li>
+</ol>
+<p>An audit lowers risk. It doesn't remove it. See <a href="#ember-security-model">SECURITY.md</a>.</p>
+<h2 id="status">Status</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Review</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.0-beta.1</td>
+<td>2026-11-28</td>
+<td>Built with automated tests for the policy classifier, power levels, audit-chain tamper detection, config editing, leak detection and retrieval. <strong>Independent AI-assisted audit: pending.</strong></td>
+<td>Beta. Use on test machines and servers you can rebuild.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-reproduce-a-build">How to reproduce a build</h2>
+<pre><code class="language-sh">git clone https://github.com/CrystalRockMarket/ember &amp;&amp; cd ember
+git checkout v0.1.0-beta.1
+VERSION=0.1.0-beta.1 ./scripts/build-release.sh
+sha256sum dist/ember-linux-amd64     # compare with the published SHA256SUMS
+</code></pre>
+<p>The Go toolchain version changes the output bytes. Record the one you used (<code>go version</code>) with any comparison.</p>
+<h2 id="audit-template-copy-for-each-release">Audit template (copy for each release)</h2>
+<pre><code>### vX.Y.Z — YYYY-MM-DD
+Reviewer(s):      &lt;model + version&gt;, &lt;human&gt;
+Scope:            commit &lt;sha&gt;; packages reviewed
+Method:           threat model walk-through, denylist bypass attempts, sandbox property review, fuzzing of ClassifyCommand
+Findings:         &lt;id&gt; &lt;severity&gt; &lt;summary&gt; → &lt;fix commit&gt;
+Residual risks:   …
+</code></pre></section>
+<section><h1 id="getting-ember-into-apt">Getting Ember into apt</h1>
+<p>The path from "a .deb on our website" to "<code>apt install ember</code> on every Ubuntu" has four stages. Each one builds trust for the next.</p>
+<h2 id="stage-1-our-own-downloads-now">Stage 1: our own downloads (now)</h2>
+<p><code>scripts/build-release.sh</code> produces <code>ember_&lt;ver&gt;_{amd64,arm64}.deb</code>, tarballs and <code>SHA256SUMS</code>. Host them at <code>https://ember.kituwa.com/releases/&lt;version&gt;/</code> and point <code>releases/latest/</code> at the newest. <code>install.sh</code> downloads the right <code>.deb</code>, verifies its checksum and installs it with apt.</p>
+<h2 id="stage-2-our-own-apt-repository">Stage 2: our own apt repository</h2>
+<p>This gives users <code>apt update &amp;&amp; apt upgrade</code> for Ember:</p>
+<ol>
+<li>Create a signing key: <code>gpg --quick-gen-key "Kituwa Ember Archive &lt;ember@kituwa.com&gt;" rsa4096 sign 3y</code></li>
+<li>Build a repository with <code>reprepro</code> (or <code>aptly</code>) under <code>https://ember.kituwa.com/apt/</code>.</li>
+<li>Publish the public key at <code>https://ember.kituwa.com/apt/ember-archive-keyring.gpg</code>.</li>
+<li>Users add it the modern way, with the key scoped to this repo only:
+   <code>sh
+   sudo install -d /etc/apt/keyrings
+   curl -fsSL https://ember.kituwa.com/apt/ember-archive-keyring.gpg | sudo tee /etc/apt/keyrings/ember.gpg &gt;/dev/null
+   echo "deb [signed-by=/etc/apt/keyrings/ember.gpg] https://ember.kituwa.com/apt stable main" | sudo tee /etc/apt/sources.list.d/ember.list
+   sudo apt update &amp;&amp; sudo apt install ember</code></li>
+</ol>
+<h2 id="stage-3-a-launchpad-ppa">Stage 3: a Launchpad PPA</h2>
+<p><code>ppa:kituwa/ember</code>. Launchpad builds from <strong>source packages</strong>, which is good practice for Stage 4. The <code>packaging/debian-source/debian/</code> directory is a starting point using <code>dh-golang</code>:</p>
+<pre><code class="language-sh">cp -r packaging/debian-source/debian .
+dch -v 0.1.0~beta1-1~ppa1 --distribution noble &quot;PPA build&quot;
+debuild -S -sa
+dput ppa:kituwa/ember ../ember_0.1.0~beta1-1~ppa1_source.changes
+</code></pre>
+<h2 id="stage-4-debian-then-ubuntu">Stage 4: Debian, then Ubuntu</h2>
+<p>Ubuntu automatically syncs most packages from Debian, so the route to "in Ubuntu" usually runs <strong>through Debian</strong>:</p>
+<ol>
+<li>File an <strong>ITP</strong> (Intent To Package) bug against <code>wnpp</code> in the Debian BTS.</li>
+<li>Find a <strong>sponsor</strong> (a Debian Developer). The Debian Go Packaging Team is the natural home: Ember has <strong>zero Go dependencies</strong>, which removes the usual biggest hurdle (packaging every dependency first).</li>
+<li>Upload to <code>unstable</code>. After it migrates to <code>testing</code>, Ubuntu picks it up in its next development release's automatic sync.</li>
+<li>Other distributions: Fedora/EPEL (an RPM spec is a short step from the tarball), Arch (AUR <code>PKGBUILD</code>), NixOS.</li>
+</ol>
+<p>What reviewers will look for, all of which Ember is set up for:</p>
+<ul>
+<li>A DFSG-free licence (MIT) ✓</li>
+<li>Builds from source with no network access ✓</li>
+<li>No bundled third-party code ✓</li>
+<li>Lintian-clean packaging (run <code>lintian</code> on the built package, fix the warnings)</li>
+<li>A man page: generate <code>ember.1</code> from <code>ember help</code> (e.g. with <code>help2man</code>) before Stage 3</li>
+<li>Sensible behaviour on install. Ember installs <strong>inactive</strong> and starts nothing until <code>ember init</code> ✓</li>
+</ul></section></article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+  <img src="/brand/logos/ember-lockup-dark.svg" alt="Ember by Kituwa" width="110" height="40">
+  <nav aria-label="Footer">
+    <a href="/docs/">Docs</a><a href="/docs/#ember-security-model">Security model</a><a href="/docs/#audit-record">Audit record</a>
+    <a href="/releases/latest/SHA256SUMS">Checksums</a><a href="https://github.com/CrystalRockMarket/ember">Source (MIT)</a><a href="https://kituwa.com">Kituwa</a>
+  </nav>
+  <p>© 2026 Kituwa · v0.1.0-beta.1 · Beta software, provided without warranty. Keep tested backups.</p>
+</div></footer>
+<script src="/site.js" defer></script>
+<script defer src="https://analytics.kituwa.com/script.js" data-website-id="bdd48e7a-29ff-4121-896d-62e49d690bf4" data-host-url="https://ember.kituwa.com"></script>
+</body>
+</html>

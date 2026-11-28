@@ -1,0 +1,16 @@
+# config fidelity and remaining paths — 20261128T210357Z (UTC)
+local  vhost: cd9ec6787a9259904b03b586d12c10a28236dff8c3ed3e7795a3510eb458cd79
+host   vhost: cd9ec6787a9259904b03b586d12c10a28236dff8c3ed3e7795a3510eb458cd79
+
+install.sh: local b461a1aeab45cdcbe5b83b6a3b04bc9e2760eb907b475df4823d99f425bcfbe7
+install.sh: served b461a1aeab45cdcbe5b83b6a3b04bc9e2760eb907b475df4823d99f425bcfbe7
+
+/releases/                         status=403 type=text/html; charset=utf-8
+/releases/latest/                  status=200 type=text/html; charset=utf-8
+/releases/latest/index.html        status=200 type=text/html; charset=utf-8
+/releases/0.1.0-beta.1/            status=200 type=text/html; charset=utf-8
+/sitemap.xml                       status=200 type=text/xml; charset=utf-8
+/robots.txt                        status=200 type=text/plain; charset=utf-8
+
+http -> https:
+  status=301 location=https://ember.kituwa.com/docs/

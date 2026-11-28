@@ -4,8 +4,8 @@ dist/
 .dev/
 *.tmp
 
-# Delivered outside the source repo. The static site (including its
-# site/releases/ binaries) and the deploy configs are maintained and
-# published separately, so they are not part of the source history.
-site/
-deploy/
+# The published site and its deploy configs are part of this project and are
+# backed up with it. Only host-side runtime state is excluded.
+deploy/receipts/*.trace
+deploy/.env
+**/secrets.env

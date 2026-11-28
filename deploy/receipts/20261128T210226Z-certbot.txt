@@ -1,0 +1,26 @@
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Another instance of Certbot is already running.
+Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /tmp/certbot-log-kq0g__sx/log or re-run Certbot with -v for more details.
+
+# renewal config
+# renew_before_expiry = 30 days
+version = 2.9.0
+archive_dir = /etc/letsencrypt/archive/ember.kituwa.com
+cert = /etc/letsencrypt/live/ember.kituwa.com/cert.pem
+privkey = /etc/letsencrypt/live/ember.kituwa.com/privkey.pem
+chain = /etc/letsencrypt/live/ember.kituwa.com/chain.pem
+fullchain = /etc/letsencrypt/live/ember.kituwa.com/fullchain.pem
+
+# Options used in the renewal process
+[renewalparams]
+account = fd7721f6ba2d1c04100f6402689d5137
+authenticator = webroot
+webroot_path = /var/www/html,
+server = https://acme-v02.api.letsencrypt.org/directory
+key_type = ecdsa
+[[webroot_map]]
+ember.kituwa.com = /var/www/html
