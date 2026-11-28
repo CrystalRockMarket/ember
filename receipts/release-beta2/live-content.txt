@@ -3,6 +3,7 @@
 === GET /docs/ version and security note
       2 background execution
       1 Beta.1 had two privilege-boundary defects
+      2 ember policy check
       1 S1 — separator bypass
       1 S2 — root-only secrets readable
       2 security-note-beta2
