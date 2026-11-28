@@ -200,11 +200,21 @@ func SandboxArgs(prof profile, hidden []string, full bool, timeout time.Duration
 	}
 	switch prof {
 	case profRead:
+		// No capabilities at all. In particular CAP_DAC_READ_SEARCH previously
+		// let a misclassified read open root-only files. Root still owns its
+		// own readable files; anything else must be explicitly visible.
+		// The lock probe runs in profChange, never here, so it does not need
+		// this capability either.
 		a = append(a,
 			"-p", "ProtectSystem=strict", "-p", "ProtectHome=read-only", "-p", "PrivateTmp=yes",
 			"-p", "PrivateDevices=yes", "-p", "ProtectKernelTunables=yes", "-p", "ProtectKernelModules=yes",
 			"-p", "ProtectControlGroups=yes", "-p", "ProtectClock=yes", "-p", "NoNewPrivileges=yes",
-			"-p", "RestrictSUIDSGID=yes", "-p", "CapabilityBoundingSet=CAP_DAC_READ_SEARCH",
+			"-p", "RestrictSUIDSGID=yes", "-p", "CapabilityBoundingSet=",
+			// A misjudged read must not be able to exfiltrate. Unix sockets and
+			// netlink stay available for systemctl/ip/ss; all IP traffic is
+			// denied in both directions.
+			"-p", "RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6",
+			"-p", "IPAddressDeny=any",
 			"-p", "SystemCallFilter=~@reboot @module @mount @swap @raw-io @clock @cpu-emulation kill tkill tgkill pidfd_send_signal",
 		)
 	case profChange, profPkg:

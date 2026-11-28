@@ -12,6 +12,7 @@ import (
 	"github.com/CrystalRockMarket/ember/internal/audit"
 	"github.com/CrystalRockMarket/ember/internal/broker"
 	"github.com/CrystalRockMarket/ember/internal/llm"
+	"github.com/CrystalRockMarket/ember/internal/locks"
 	"github.com/CrystalRockMarket/ember/internal/monitor"
 	"github.com/CrystalRockMarket/ember/internal/notify"
 	"github.com/CrystalRockMarket/ember/internal/paths"
@@ -125,6 +126,33 @@ func cmdDocs(args []string) error {
 		}
 	default:
 		return fmt.Errorf("usage: ember docs ingest DIR... | search QUERY | stats")
+	}
+	return nil
+}
+
+// ── policy dry-run ───────────────────────────────────────────────────
+
+// cmdPolicy shows the decision Ember's broker would make without running
+// anything. It is deliberately side-effect free: no broker call, no sandbox,
+// no audit entry. Useful for checking a command before trusting it.
+func cmdPolicy(args []string) error {
+	if len(args) < 2 || args[0] != "check" {
+		return fmt.Errorf(`usage: ember policy check "shell command"`)
+	}
+	cmd := strings.Join(args[1:], " ")
+	cfg, err := loadCfg()
+	if err != nil {
+		return err
+	}
+	ls, err := locks.Load()
+	if err != nil {
+		return fmt.Errorf("locks: %w", err)
+	}
+	now := time.Now()
+	d := policy.Evaluate(policy.Request{Kind: policy.KindExec, Command: cmd, Actor: "cli"}, cfg, locks.Paths(ls), now.Hour()*60+now.Minute())
+	fmt.Printf("command:    %s\nverdict:    %s\nrisk:       %s\nread_only:  %v\nwhy:        %s\n", cmd, d.Verdict, d.Risk, d.ReadOnly, d.Why)
+	if d.Verdict != policy.Allow {
+		return fmt.Errorf("refused: %s", d.Why)
 	}
 	return nil
 }

@@ -1,6 +1,7 @@
 package policy
 
 import (
+	"fmt"
 	"regexp"
 	"strings"
 )
@@ -80,7 +81,7 @@ var destructive = rules(
 // Commands that only read. Each entry: command name -> optional check on args.
 var readOnly = map[string]func(args []string) bool{
 	"ls": nil, "cat": nil, "head": nil, "tail": noFollowForever, "less": nil, "more": nil, "wc": nil, "stat": nil, "file": nil,
-	"grep": nil, "egrep": nil, "fgrep": nil, "rg": nil, "zgrep": nil, "zcat": nil, "awk": noAwkSystem, "sort": noOutput, "uniq": nil, "cut": nil,
+	"grep": nil, "egrep": nil, "fgrep": nil, "rg": nil, "zgrep": nil, "zcat": nil, "awk": noAwkSystem, "uniq": nil, "cut": nil,
 	"tr": nil, "column": nil, "diff": nil, "cmp": nil, "md5sum": nil, "sha256sum": nil, "sha1sum": nil, "basename": nil, "dirname": nil,
 	"readlink": nil, "realpath": nil, "which": nil, "whereis": nil, "type": nil, "echo": nil, "printf": nil, "true": nil, "date": nil,
 	"uname": nil, "hostname": noArgs, "hostnamectl": statusOnly, "uptime": nil, "whoami": nil, "id": nil, "groups": nil, "who": nil, "w": nil,
@@ -95,13 +96,27 @@ var readOnly = map[string]func(args []string) bool{
 	"snap": snapRead, "ufw": ufwRead, "iptables": iptRead, "ip6tables": iptRead, "nft": nftRead, "fail2ban-client": statusOnly,
 	"docker": dockerRead, "podman": dockerRead, "find": findRead, "tree": nil, "lslocks": nil, "ipcs": nil,
 	"needrestart": needrestartRead, "ubuntu-advantage": statusOnly, "pro": statusOnly, "nginx": nginxTest, "apachectl": apacheTest,
-	"sshd": sshdTest, "openssl": nil, "certbot": certbotRead, "crontab": crontabList, "man": nil, "whatis": nil, "apropos": nil,
+	"sshd": sshdTest, "openssl": nil, "certbot": certbotRead, "crontab": crontabList, "whatis": nil, "apropos": nil,
 	"zpool": zRead, "zfs": zRead, "lvs": nil, "vgs": nil, "pvs": nil, "smartctl": smartRead, "mdadm": mdRead,
-	"test": nil, "[": nil, "sleep": nil, "xargs": nil, "jq": nil, "yq": nil, "base64": nil, "strings": nil, "hexdump": nil, "od": nil,
+	"test": nil, "[": nil, "sleep": nil, "jq": nil, "yq": nil, "base64": nil, "strings": nil, "hexdump": nil, "od": nil,
 }
 
-var splitRe = regexp.MustCompile(`\|\||&&|[;|\n]`)
+// redirRe finds output redirections. Only /dev/null and file-descriptor
+// duplication (>&1, >&2) are harmless enough to keep a command read-only.
 var redirRe = regexp.MustCompile(`(^|[^0-9&<>])>>?\s*([^\s&>;|)]+)|\d>>?\s*([^\s&>;|)]+)|&>\s*([^\s;|)]+)`)
+
+// inputRedirRe finds input redirections, including heredocs. Reading from a
+// path is not a write, but it is not a command from the allowlist either, so
+// it must not inherit the read-only profile without review.
+var inputRedirRe = regexp.MustCompile(`(^|[^0-9&<>])<<?-?\s*([^\s&<>;|)]*)|\d<<?-?\s*([^\s&<>;|)]*)`)
+
+// trustedBinDirs are the only directories an allowlisted command may be
+// invoked from by absolute path. Without this, a writable directory (for
+// example /var/lib/ember, which the agent owns) could supply a malicious
+// binary named "cat" and the read profile would execute it as root.
+var trustedBinDirs = []string{"/bin", "/usr/bin", "/sbin", "/usr/sbin", "/usr/local/bin", "/usr/local/sbin"}
+
+func trustedBinDir(d string) bool { return in(d, trustedBinDirs...) }
 
 func ClassifyCommand(cmd string) (Risk, string) {
 	risk, why := classify(cmd)
@@ -115,6 +130,147 @@ func ClassifyCommand(cmd string) (Risk, string) {
 	return risk, why
 }
 
+// splitSegments breaks a shell command at operators that start a new
+// command: ;, &&, ||, |, a bare & and newline. It is quote-aware, so
+// separators inside single or double quotes stay literal. Everything that
+// can change how a segment is parsed — command substitution, parameter
+// expansion, subshells, brace expansion and unterminated quoting — is an
+// error. The caller turns that error into a hard deny (fail closed).
+func splitSegments(c string) ([]string, error) {
+	var segs []string
+	var b strings.Builder
+	const (
+		unquoted = iota
+		singleQuoted
+		doubleQuoted
+	)
+	state := unquoted
+	escaped := false
+	trailingSep := ""
+	background := false
+
+	emit := func(sep string) {
+		segs = append(segs, b.String())
+		b.Reset()
+		trailingSep = sep
+	}
+	for i := 0; i < len(c); i++ {
+		ch := c[i]
+		if escaped {
+			b.WriteByte(ch)
+			escaped = false
+			continue
+		}
+		if state == singleQuoted {
+			b.WriteByte(ch)
+			if ch == '\'' {
+				state = unquoted
+			}
+			continue
+		}
+		if state == doubleQuoted {
+			switch ch {
+			case '\\':
+				escaped = true
+				b.WriteByte(ch)
+			case '"':
+				state = unquoted
+				b.WriteByte(ch)
+			case '`':
+				return nil, fmt.Errorf("backtick command substitution")
+			case '$':
+				if i+1 < len(c) && (c[i+1] == '(' || c[i+1] == '{') {
+					return nil, fmt.Errorf("command or parameter substitution")
+				}
+				b.WriteByte(ch)
+			default:
+				b.WriteByte(ch)
+			}
+			continue
+		}
+
+		// unquoted
+		switch ch {
+		case '\\':
+			escaped = true
+			b.WriteByte(ch)
+		case '\'':
+			state = singleQuoted
+			b.WriteByte(ch)
+		case '"':
+			state = doubleQuoted
+			b.WriteByte(ch)
+		case '`':
+			return nil, fmt.Errorf("backtick command substitution")
+		case '$':
+			if i+1 < len(c) && (c[i+1] == '(' || c[i+1] == '{' || c[i+1] == '[') {
+				return nil, fmt.Errorf("command, parameter or arithmetic substitution")
+			}
+			b.WriteByte(ch)
+		case '(', ')', '{', '}':
+			return nil, fmt.Errorf("unquoted shell metacharacter %q", string(ch))
+		case '\n', ';':
+			emit(string(ch))
+		case '&':
+			switch {
+			case i+1 < len(c) && c[i+1] == '&':
+				emit("&&")
+				i++
+			case i+1 < len(c) && c[i+1] == '>':
+				// &> and &>> are output redirections, not separators.
+				b.WriteByte(ch)
+			case i > 0 && c[i-1] == '>':
+				// >&1 / >&2 are file-descriptor duplication.
+				b.WriteByte(ch)
+			default:
+				// A bare & is a background separator. Splitting keeps a
+				// trailing command from hiding, and the read profile refuses
+				// background execution because a diagnostic read never needs
+				// it. &> and >& are handled above as redirections.
+				background = true
+				emit("&")
+			}
+		case '|':
+			if i+1 < len(c) && c[i+1] == '|' {
+				emit("||")
+				i++
+			} else {
+				emit("|")
+			}
+		default:
+			b.WriteByte(ch)
+		}
+	}
+	if escaped {
+		return nil, fmt.Errorf("trailing backslash")
+	}
+	if state != unquoted {
+		return nil, fmt.Errorf("unterminated quote")
+	}
+	segs = append(segs, b.String())
+
+	out := make([]string, 0, len(segs))
+	for i, seg := range segs {
+		seg = strings.TrimSpace(seg)
+		if seg == "" {
+			// A command may end with ;, & or newline. It may not be empty
+			// anywhere else, and it may not end with &&, || or |.
+			if i == len(segs)-1 && i > 0 && in(trailingSep, ";", "&", "\n") {
+				continue
+			}
+			return nil, fmt.Errorf("empty or unfinished segment")
+		}
+		out = append(out, seg)
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("empty command")
+	}
+	if background {
+		return nil, fmt.Errorf("background execution (&) cannot be verified read-only")
+	}
+	return out, nil
+}
+
 func classify(cmd string) (Risk, string) {
 	c := strings.TrimSpace(cmd)
 	if c == "" {
@@ -125,27 +281,37 @@ func classify(cmd string) (Risk, string) {
 			return RiskForbidden, r.why
 		}
 	}
+	segs, err := splitSegments(c)
+	if err != nil {
+		return RiskForbidden, "cannot prove this is read-only: " + err.Error()
+	}
 	for _, r := range destructive {
 		if r.re.MatchString(c) {
 			return RiskDestructive, r.why
 		}
 	}
-	if strings.Contains(c, "$(") || strings.Contains(c, "`") || strings.Contains(c, "<(") {
-		return RiskChange, "uses command substitution (cannot be verified read-only)"
-	}
 	for _, m := range redirRe.FindAllStringSubmatch(c, -1) {
 		target := m[2] + m[3] + m[4]
-		if target != "/dev/null" && target != "&1" && target != "&2" && !strings.HasPrefix(target, "&") {
+		if target != "/dev/null" && !strings.HasPrefix(target, "&") {
 			return RiskChange, "writes output to " + target
 		}
 	}
-	for _, seg := range splitRe.Split(c, -1) {
-		f := strings.Fields(strings.TrimSpace(seg))
-		for len(f) > 0 && (strings.Contains(f[0], "=") && !strings.HasPrefix(f[0], "=")) { // VAR=x cmd
-			f = f[1:]
+	for _, m := range inputRedirRe.FindAllStringSubmatch(c, -1) {
+		target := m[2] + m[3]
+		if target != "" && target != "/dev/null" {
+			return RiskChange, "reads input from " + target
 		}
+	}
+	for _, seg := range segs {
+		f := strings.Fields(seg)
 		if len(f) == 0 {
 			continue
+		}
+		// Do not strip VAR=value prefixes. An assignment such as
+		// PATH=/var/lib/ember would make the next allowlisted word resolve to
+		// a binary the agent can write; that is a command, not a read.
+		if strings.Contains(f[0], "=") && !strings.HasPrefix(f[0], "=") {
+			return RiskChange, "sets an environment variable before the command"
 		}
 		if f[0] == "sudo" {
 			f = f[1:]
@@ -153,7 +319,7 @@ func classify(cmd string) (Risk, string) {
 				f = f[1:]
 			}
 			if len(f) == 0 {
-				continue
+				return RiskForbidden, "sudo without a command"
 			}
 		}
 		if f[0] == "timeout" && len(f) > 2 {
@@ -161,6 +327,13 @@ func classify(cmd string) (Risk, string) {
 		}
 		name := f[0]
 		if i := strings.LastIndex(name, "/"); i >= 0 {
+			dir := name[:i]
+			if dir == "" {
+				dir = "/"
+			}
+			if !trustedBinDir(dir) {
+				return RiskChange, "command path " + name + " is outside the trusted binary directories"
+			}
 			name = name[i+1:]
 		}
 		check, ok := readOnly[name]
@@ -169,17 +342,6 @@ func classify(cmd string) (Risk, string) {
 		}
 		if check != nil && !check(f[1:]) {
 			return RiskChange, name + " with these arguments may change the system"
-		}
-		if name == "xargs" && len(f) > 1 {
-			sub := f[1:]
-			for len(sub) > 0 && strings.HasPrefix(sub[0], "-") {
-				sub = sub[1:]
-			}
-			if len(sub) > 0 {
-				if _, ok := readOnly[sub[0]]; !ok {
-					return RiskChange, "xargs runs " + sub[0]
-				}
-			}
 		}
 	}
 	return RiskRead, "read-only command"

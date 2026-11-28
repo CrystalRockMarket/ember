@@ -32,6 +32,7 @@ Talk to Ember
 
 Control
   ember power [level]          observe | advise | maintain | admin | full
+  ember policy check "cmd"     show the decision Ember would make; never runs it
   ember tune [knob value]      patch, remediation, reboot, window, tone, escalate
   ember lock add|remove PATH   hide a path from Ember (--sealed for encrypted data)
   ember lock list | verify     show locks / prove Ember cannot read them
@@ -109,6 +110,8 @@ func main() {
 		err = cmdScan(a)
 	case "power":
 		err = cmdPower(a)
+	case "policy":
+		err = cmdPolicy(a)
 	case "tune":
 		err = cmdTune(a)
 	case "lock", "locks":

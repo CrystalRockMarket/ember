@@ -253,13 +253,29 @@ func byLevel(lvl Level, risk Risk, why string, approved bool) Decision {
 }
 
 // BuiltinHidden lists paths that are always hidden from AI-run commands.
+//
+// The first group is unconditional. These are the places where root-only
+// credentials live; hiding them must not depend on an operator setting.
+// /home is hidden in full because user home directories routinely contain
+// SSH keys and cloud credentials. The second group (shadow, Ember's own
+// secrets and SSH host private keys) follows the hide_builtin setting.
 func BuiltinHidden(cfg *config.Config) []string {
-	if cfg != nil && !cfg.Agent.HideBuiltin {
-		return nil
+	out := []string{
+		"/root",
+		"/home",
+		"/etc/ssh",
+		"/etc/sudoers",
+		"/etc/sudoers.d",
+		"/var/lib/ember/keys",
 	}
-	out := []string{"/etc/shadow", "/etc/gshadow", "/etc/ember/secrets.env"}
-	if m, _ := filepath.Glob("/etc/ssh/ssh_host_*_key"); len(m) > 0 {
+	if m, _ := filepath.Glob("/var/lib/ember/*/keys"); len(m) > 0 {
 		out = append(out, m...)
+	}
+	if cfg == nil || cfg.Agent.HideBuiltin {
+		out = append(out, "/etc/shadow", "/etc/gshadow", "/etc/ember/secrets.env")
+		if m, _ := filepath.Glob("/etc/ssh/ssh_host_*_key"); len(m) > 0 {
+			out = append(out, m...)
+		}
 	}
 	return out
 }

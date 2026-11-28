@@ -42,7 +42,7 @@ StateDirectoryMode=0750
 ReadWritePaths=/var/lib/ember
 # Always hidden from the agent (your own locks are added in
 # /etc/systemd/system/ember-agent.service.d/50-locks.conf by `ember lock`).
-InaccessiblePaths=-/etc/shadow -/etc/gshadow -/root
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/root -/home -/etc/ssh -/etc/sudoers -/etc/sudoers.d -/var/lib/ember/keys -/var/lib/ember/*/keys
 
 [Install]
 WantedBy=multi-user.target
