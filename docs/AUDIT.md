@@ -30,6 +30,16 @@ not inferred from a model. The probe receipt is
 The independent AI-assisted audit for beta.2 is still **pending**. The rows
 above are maintainer-run regression evidence, not a substitute for that review.
 
+**Residual risk (not closed in beta.2).** The read profile still runs as root.
+Mount-namespace hiding covers `/root` and the other named paths, but a root
+process can still follow a `/proc/<pid>/root` magic link into another root
+process's mount namespace and reach the host `/root` that way. The measured
+direct reads (`cat /root/.ssh/id_rsa`, `/home`, `/etc/ssh`, sudoers) are closed.
+Closing the magic-link path needs UID separation (`PrivateUsers=`) or an
+equivalent systemd feature; that would break root-only read commands such as
+`dmidecode`, `smartctl`, and parts of `iptables`/`docker`, so it is not a
+drop-in beta.2 change. Treat it as the next hardening item.
+
 ## How to reproduce a build
 
 ```sh

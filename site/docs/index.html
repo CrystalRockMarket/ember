@@ -596,6 +596,7 @@ sudo ember docs ingest          # rebuild with embeddings
 <li><strong>S2 — root-only secrets readable.</strong> The read profile granted <code>CAP_DAC_READ_SEARCH</code> and did not hide <code>/root</code>, <code>/home</code> or the whole <code>/etc/ssh</code> tree, so <code>cat /root/.ssh/id_rsa</code> could be returned to the model. Beta.2 drops the capability, hides the credential paths in the broker and the agent unit, and denies IP egress in the read profile.</li>
 </ul>
 <p>Fix commit <code>4685418</code>. The regression tests are <code>TestClassifyBypassClosed</code>, <code>TestClassifyLegitimateReadsUnchanged</code>, <code>TestBuiltinHiddenCoversCredentials</code>, <code>TestReadProfileHardening</code> and <code>TestAgentUnitHidesSensitivePaths</code>. The independent AI-assisted audit for beta.2 remains <strong>pending</strong>.</p>
+<p><strong>Residual risk.</strong> The read profile still runs as root. Mount-namespace hiding covers the named paths, but a root process can still follow a <code>/proc/&lt;pid&gt;/root</code> magic link into another root process's mount namespace. The direct reads above are closed; UID separation is the next hardening item. See the audit record.</p>
 <h2 id="how-to-reproduce-a-build">How to reproduce a build</h2>
 <pre><code class="language-sh">git clone https://github.com/CrystalRockMarket/ember &amp;&amp; cd ember
 git checkout v0.1.0-beta.2
