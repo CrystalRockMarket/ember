@@ -1,0 +1,11 @@
+# Built binary at the repo root (the source lives in cmd/ember)
+/ember
+dist/
+.dev/
+*.tmp
+
+# Delivered outside the source repo. The static site (including its
+# site/releases/ binaries) and the deploy configs are maintained and
+# published separately, so they are not part of the source history.
+site/
+deploy/

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = "purge" ]; then
+    rm -rf /etc/ember /var/lib/ember /etc/systemd/system/ember-agent.service.d
+    # The audit log is kept on purge on purpose; delete /var/log/ember yourself.
+    if getent passwd ember >/dev/null; then deluser --system ember >/dev/null 2>&1 || true; fi
+fi
+systemctl daemon-reload >/dev/null 2>&1 || true
+#DEBHELPER#
+exit 0

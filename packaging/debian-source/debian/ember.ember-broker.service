@@ -1,0 +1,20 @@
+[Unit]
+Description=Ember privileged broker (runs policy-approved actions in a sandbox)
+Documentation=https://ember.kituwa.com/docs
+After=local-fs.target
+Before=ember-agent.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ember broker
+Restart=on-failure
+RestartSec=3
+# The broker is the only root part of Ember. It evaluates every request
+# against /etc/ember (which the agent cannot write) and runs approved work
+# through systemd-run with locked paths hidden.
+RuntimeDirectory=ember
+RuntimeDirectoryMode=0750
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

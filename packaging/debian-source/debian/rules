@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+export DH_GOLANG_EXCLUDES := scripts
+
+%:
+	dh $@ --builddirectory=_build --buildsystem=golang
+
+override_dh_auto_install:
+	dh_auto_install -- --no-source
+
+override_dh_installsystemd:
+	dh_installsystemd --name=ember-broker --no-start --no-enable
+	dh_installsystemd --name=ember-agent --no-start --no-enable

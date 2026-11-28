@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    if ! getent passwd ember >/dev/null; then
+        adduser --system --group --home /var/lib/ember --no-create-home \
+                --gecos "Ember AI sysadmin" --shell /usr/sbin/nologin ember >/dev/null
+    fi
+    install -d -o ember -g ember -m 0750 /var/lib/ember /var/lib/ember/events /var/lib/ember/reports /var/lib/ember/docs
+    install -d -o root -g ember -m 0750 /var/log/ember
+    install -d -o root -g root -m 0755 /etc/ember
+    [ -f /etc/ember/secrets.env ] && chgrp ember /etc/ember/secrets.env && chmod 0640 /etc/ember/secrets.env
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    if systemctl is-active --quiet ember-agent 2>/dev/null; then
+        systemctl restart ember-broker ember-agent || true
+    else
+        echo ""
+        echo "  Ember is installed. Set it up with:  sudo ember init"
+        echo "  Beta software — keep tested backups. https://ember.kituwa.com"
+        echo ""
+    fi
+fi
+#DEBHELPER#
+exit 0

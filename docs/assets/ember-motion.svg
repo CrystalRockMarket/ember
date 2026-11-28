@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" class="ember-motion" data-theme="dark" data-state="idle" aria-hidden="true"><style>.ember-motion { --ember-wall: #f4ebe0; --ember-accent: #fa805b; --ember-hot: #ffc29d; }
+.ember-motion[data-theme="light"] { --ember-wall: #242b28; --ember-accent: #b74423; --ember-hot: #e36c46; }
+.ember-motion .ember-wall { fill: var(--ember-wall); }
+.ember-motion .ember-wall:first-child, .ember-motion .ember-prompt { fill: var(--ember-accent); }
+.ember-motion .ember-walls, .ember-motion .ember-mark { transform-box: view-box; transform-origin: 50% 50%; }
+.ember-motion[data-state="thinking"] .ember-wall {
+  animation: ember-deliberate 2.45s ease-in-out infinite;
+  animation-delay: calc(var(--wall-index) * 110ms - 770ms);
+}
+.ember-motion[data-state="writing"] .ember-mark { animation: ember-pulse 1.2s ease-in-out infinite; }
+.ember-motion[data-state="working"] .ember-walls { animation: ember-turn 2.8s linear infinite; }
+.ember-motion[data-state="working"] .ember-prompt { fill: var(--ember-hot); }
+@keyframes ember-deliberate {
+  0%, 54%, 100% { opacity: .46; }
+  24% { fill: var(--ember-hot); opacity: 1; }
+}
+@keyframes ember-pulse {
+  0%, 100% { transform: scale(.95); opacity: .74; }
+  50% { transform: scale(1.035); opacity: 1; }
+}
+@keyframes ember-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ember-motion[data-state] .ember-wall, .ember-motion[data-state] .ember-mark,
+  .ember-motion[data-state] .ember-walls { animation: none; }
+  .ember-motion[data-state="thinking"] .ember-wall:nth-child(2),
+  .ember-motion[data-state="writing"] .ember-prompt { fill: var(--ember-hot); }
+}
+</style><g class="ember-mark"><g class="ember-walls"><path class="ember-wall" style="--wall-index:0" d="M432 98 Q627 32 821 98 Q844 108 831 136 L765 280 Q756 301 735 301 H519 Q497 301 487 279 L422 137 Q408 108 432 98Z"/><path class="ember-wall" style="--wall-index:1" d="M878 161 Q893 135 919 151 Q1063 253 1140 426 Q1151 457 1121 467 L961 513 Q940 519 925 502 L802 336 Q790 320 801 299Z"/><path class="ember-wall" style="--wall-index:2" d="M970 549 L1138 514 Q1169 508 1173 539 Q1192 729 1094 900 Q1079 924 1056 911 L909 806 Q891 794 896 773 L945 574 Q951 554 970 549Z"/><path class="ember-wall" style="--wall-index:3" d="M847 834 Q867 823 884 838 L1023 950 Q1043 970 1026 991 Q888 1134 681 1174 Q650 1179 650 1152 L647 961 Q647 945 663 936Z"/><path class="ember-wall" style="--wall-index:4" d="M407 835 L592 936 Q609 945 609 964 L605 1151 Q602 1178 575 1174 Q368 1138 226 991 Q210 972 227 951 L366 838 Q387 823 407 835Z"/><path class="ember-wall" style="--wall-index:5" d="M116 514 L285 549 Q303 553 308 573 L357 773 Q362 794 344 807 L203 910 Q178 923 162 899 Q65 730 81 541 Q84 509 116 514Z"/><path class="ember-wall" style="--wall-index:6" d="M335 152 Q361 135 375 160 L453 299 Q464 319 452 337 L326 503 Q313 520 291 513 L131 467 Q101 458 113 426 Q194 255 335 152Z"/></g><path class="ember-prompt" d="M460 519Q474 501 492 513L605 596Q624 613 605 631L492 713Q474 727 460 709Q447 692 464 678L553 613L464 549Q447 536 460 519ZM648 679H780A22 22 0 0 1 780 723H648A22 22 0 0 1 648 679Z"/></g></svg>

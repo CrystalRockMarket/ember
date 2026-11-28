@@ -1,0 +1,24 @@
+Source: ember
+Section: admin
+Priority: optional
+Maintainer: Kituwa <ember@kituwa.com>
+Build-Depends: debhelper-compat (= 13), dh-golang, golang-any (>= 2:1.22~)
+Standards-Version: 4.7.0
+Homepage: https://ember.kituwa.com
+Vcs-Git: https://github.com/CrystalRockMarket/ember.git
+Vcs-Browser: https://github.com/CrystalRockMarket/ember
+Rules-Requires-Root: no
+XS-Go-Import-Path: github.com/CrystalRockMarket/ember
+
+Package: ember
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, systemd, adduser
+Built-Using: ${misc:Built-Using}
+Recommends: unattended-upgrades
+Suggests: gocryptfs, cryptsetup
+Description: AI systems administrator for Ubuntu Server
+ Ember watches a server, explains what it sees, fixes what its configured
+ power level allows, emails alerts and a nightly report, and keeps a
+ tamper-evident audit log of every action. Privileged work goes through a
+ small root broker that enforces policy and runs commands in a systemd
+ sandbox; locked paths are hidden by the kernel.

@@ -1,0 +1,48 @@
+[Unit]
+Description=Ember AI systems administrator (agent)
+Documentation=https://ember.kituwa.com/docs
+Wants=network-online.target ember-broker.service
+After=network-online.target ember-broker.service
+
+[Service]
+Type=simple
+User=ember
+Group=ember
+SupplementaryGroups=adm systemd-journal
+ExecStart=/usr/bin/ember agent
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+Environment=EMBER_NO_ANIM=1
+
+# The agent never runs as root and can't gain privileges. Everything it
+# wants to change goes through ember-broker.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StateDirectory=ember
+StateDirectoryMode=0750
+ReadWritePaths=/var/lib/ember
+# Always hidden from the agent (your own locks are added in
+# /etc/systemd/system/ember-agent.service.d/50-locks.conf by `ember lock`).
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/root
+
+[Install]
+WantedBy=multi-user.target
