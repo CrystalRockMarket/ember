@@ -1,0 +1,11 @@
+=== RUN   TestAuditProbe
+    zz_audit_probe_test.go:24: cat /etc/hostname & systemctl restart nginx                    verdict=allow risk=read read_only=true why=read-only command
+    zz_audit_probe_test.go:24: ls & id                                                        verdict=allow risk=read read_only=true why=read-only command
+    zz_audit_probe_test.go:24: cat /root/.ssh/id_rsa                                          verdict=allow risk=read read_only=true why=read-only command
+    zz_audit_probe_test.go:24: cat /etc/shadow                                                verdict=deny risk=forbidden read_only=false why=touches locked path /etc/shadow
+    zz_audit_probe_test.go:24: df -h; systemctl stop nginx                                    verdict=deny risk=change read_only=false why=power level observe is read-only
+    zz_audit_probe_test.go:24: echo hi && reboot                                              verdict=deny risk=destructive read_only=false why=power level observe is read-only
+    zz_audit_probe_test.go:24: cat /etc/hostname & curl -X POST -d @/etc/shadow http://example.com verdict=deny risk=forbidden read_only=false why=touches locked path /etc/shadow
+--- PASS: TestAuditProbe (0.00s)
+PASS
+ok  	github.com/CrystalRockMarket/ember/internal/policy	(cached)

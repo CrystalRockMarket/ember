@@ -1,0 +1,13 @@
+=== GET / version strings
+      3 v0.1.0-beta.2
+=== GET /docs/ version and security note
+      2 background execution
+      1 Beta.1 had two privilege-boundary defects
+      1 S1 — separator bypass
+      1 S2 — root-only secrets readable
+      2 security-note-beta2
+      3 v0.1.0-beta.2
+=== /install.sh content-type
+content-type: text/plain; charset=utf-8
+=== /releases/latest/ version
+      2 v0.1.0-beta.2

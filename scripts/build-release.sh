@@ -3,7 +3,7 @@
 # and SHA256SUMS, into ./dist. Needs Go 1.22+ and dpkg-deb.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-0.1.0-beta.1}"
+VERSION="${VERSION:-0.1.0-beta.2}"
 DEBVER="$(echo "$VERSION" | sed 's/-beta\./~beta/; s/-rc\./~rc/')"
 OUT=dist
 rm -rf "$OUT" && mkdir -p "$OUT"

@@ -1,4 +1,4 @@
-VERSION ?= 0.1.0-beta.1
+VERSION ?= 0.1.0-beta.2
 .PHONY: build test release dev clean
 build:
 	CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/CrystalRockMarket/ember/internal/paths.Version=$(VERSION)" -o ember ./cmd/ember

@@ -1,0 +1,6 @@
+--- 2026-11-28T16:23:35-05:00 sudo dpkg --purge ember
+(Reading database… 600102 files and directories currently installed.)
+Removing ember (0.1.0~beta2)…
+Purging configuration files for ember (0.1.0~beta2)…
+PURGE_EXIT=0
+PURGE=PASS

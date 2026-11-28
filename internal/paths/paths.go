@@ -13,7 +13,7 @@ import (
 )
 
 // Version is overridden at build time with -ldflags "-X .../paths.Version=x.y.z".
-var Version = "0.1.0-beta.1"
+var Version = "0.1.0-beta.2"
 
 func root() string { return os.Getenv("EMBER_ROOT") }
 

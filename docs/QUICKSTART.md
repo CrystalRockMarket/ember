@@ -7,7 +7,7 @@ Use a VM or a server you can rebuild. **Take a snapshot first.**
 From the release files (the `.deb` for your CPU):
 
 ```sh
-sudo apt install ./ember_0.1.0~beta1_amd64.deb
+sudo apt install ./ember_0.1.0~beta2_amd64.deb
 ```
 
 Or from the website once it's live:

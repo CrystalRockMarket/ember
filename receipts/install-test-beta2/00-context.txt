@@ -1,0 +1,5 @@
+revision: v0.1.0-beta.2
+host: trinity
+started: 2026-11-28T16:23:35-05:00
+deb: /home/airdrop/projects/ember-kituwa/site/releases/latest/ember_0.1.0~beta2_amd64.deb
+finished: 2026-11-28T16:23:43-05:00

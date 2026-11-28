@@ -38,17 +38,17 @@
 </div></header>
 
 <main id="main">
-<section class="docs-hero"><div class="wrap"><span class="eyebrow">Documentation · v0.1.0-beta.1</span><h1>Ember docs</h1>
+<section class="docs-hero"><div class="wrap"><span class="eyebrow">Documentation · v0.1.0-beta.2</span><h1>Ember docs</h1>
 <p class="lede" style="margin-top:14px">Install it, give it a library, choose its power, and know exactly what it can and can't do.</p></div></section>
 <div class="wrap docs">
-  <aside class="toc" aria-label="Contents"><b>Start</b><a href="#quick-start-testing-ember-today">Quick start: testing Ember today</a><a href="#command-reference">Command reference</a><b>Control</b><a href="#power-temperament-and-locks">Power, temperament and locks</a><b>Knowledge</b><a href="#teaching-ember-linux-the-documentation-library-rag">Teaching Ember Linux: the documentation library (RAG)</a><b>Security</b><a href="#ember-security-model">Ember security model</a><a href="#audit-record">Audit record</a><b>Project</b><a href="#getting-ember-into-apt">Getting Ember into apt</a><b>Download</b><a href="/releases/latest/">Releases &amp; checksums</a><a href="https://github.com/CrystalRockMarket/ember">Source on GitHub</a></aside>
+  <aside class="toc" aria-label="Contents"><b>Start</b><a href="#quick-start-testing-ember-today">Quick start: testing Ember today</a><a href="#command-reference">Command reference</a><b>Control</b><a href="#power-temperament-and-locks">Power, temperament and locks</a><b>Knowledge</b><a href="#teaching-ember-linux-the-documentation-library-rag">Teaching Ember Linux: the documentation library (RAG)</a><b>Security</b><a href="#ember-security-model">Ember security model</a><a href="#security-note-beta2">Security note: beta.2</a><a href="#audit-record">Audit record</a><b>Project</b><a href="#getting-ember-into-apt">Getting Ember into apt</a><b>Download</b><a href="/releases/latest/">Releases &amp; checksums</a><a href="https://github.com/CrystalRockMarket/ember">Source on GitHub</a></aside>
   <article class="prose"><section><h1 id="quick-start-testing-ember-today">Quick start: testing Ember today</h1>
 <p>Use a VM or a server you can rebuild. <strong>Take a snapshot first.</strong></p>
 <h2 id="1-install">1. Install</h2>
 <p>From the release files (the <code>.deb</code> for your CPU):</p>
-<pre><code class="language-sh">sudo apt install ./ember_0.1.0~beta1_amd64.deb
+<pre><code class="language-sh">sudo apt install ./ember_0.1.0~beta2_amd64.deb
 </code></pre>
-<p>Or from the website once it's live:</p>
+<p>Or from the website:</p>
 <pre><code class="language-sh">curl -fsSL https://ember.kituwa.com/install.sh | sudo sh
 </code></pre>
 <p>The package creates the <code>ember</code> system user, installs <code>ember-agent</code> and <code>ember-broker</code>, and <strong>starts nothing</strong> until you've set it up.</p>
@@ -499,11 +499,12 @@ sudo ember docs ingest          # rebuild with embeddings
 <h2 id="the-command-sandbox">The command sandbox</h2>
 <p>Every command Ember runs goes through <code>systemd-run</code> as a transient unit:</p>
 <ul>
-<li><strong>Read-only commands</strong> (classified from an allowlist of commands and arguments) get <code>ProtectSystem=strict</code>, <code>ProtectHome=read-only</code>, <code>PrivateDevices</code>, <code>PrivateTmp</code>, <code>ProtectKernelTunables/Modules</code>, <code>ProtectClock</code>, <code>NoNewPrivileges</code> and a capability set reduced to <code>CAP_DAC_READ_SEARCH</code>. A system-call filter blocks mount, reboot, module, swap, raw I/O, clock and signal syscalls. If the classifier is ever wrong about a command being read-only, the kernel still won't let it write.</li>
+<li><strong>Read-only commands</strong> (classified from an allowlist of commands and arguments) get <code>ProtectSystem=strict</code>, <code>ProtectHome=read-only</code>, <code>PrivateDevices</code>, <code>PrivateTmp</code>, <code>ProtectKernelTunables/Modules</code>, <code>ProtectClock</code>, <code>NoNewPrivileges</code> and an <strong>empty capability set</strong> (no <code>CAP_DAC_READ_SEARCH</code>). <code>RestrictAddressFamilies</code> keeps Unix sockets and netlink for <code>systemctl</code>/<code>ip</code>/<code>ss</code>, while <code>IPAddressDeny=any</code> blocks all IP traffic. A system-call filter blocks mount, reboot, module, swap, raw I/O, clock and signal syscalls. If the classifier is ever wrong about a command being read-only, the kernel still won't let it write or exfiltrate.</li>
 <li><strong>Changing commands</strong> see <code>/etc/ember</code>, <code>/usr/bin/ember</code>, <code>/var/lib/ember</code>, <code>/var/log/ember</code> and Ember's unit files <strong>read-only</strong>. Below <code>full</code>, they also lose <code>CAP_SYS_ADMIN</code>, <code>CAP_SYS_MODULE</code>, <code>CAP_SYS_RAWIO</code>, <code>CAP_SYS_BOOT</code> and friends, and the mount/module/reboot syscalls.</li>
-<li><strong>All commands</strong> have your locked paths (and, by default, <code>/etc/shadow</code>, <code>/etc/gshadow</code>, SSH host keys and Ember's own secrets) replaced by an inaccessible placeholder through <code>InaccessiblePaths=</code>.</li>
+<li><strong>All commands</strong> have your locked paths and a built-in credential set replaced by an inaccessible placeholder through <code>InaccessiblePaths=</code>: <code>/root</code>, <code>/home</code>, <code>/etc/ssh</code> (whole tree), <code>/etc/sudoers</code>, <code>/etc/sudoers.d</code>, <code>/var/lib/ember/*/keys</code>, plus (unless <code>hide_builtin</code> is off) <code>/etc/shadow</code>, <code>/etc/gshadow</code>, SSH host keys and Ember's own secrets. The agent unit hides the same unconditional set.</li>
 <li>Every command has a hard runtime limit.</li>
 </ul>
+<p>The classifier splits on <code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>|</code>, a bare <code>&amp;</code> and newline, is quote-aware, and refuses unquoted <code>(</code>, <code>)</code>, <code>{</code>, <code>}</code> and command/parameter substitution (<code>`</code>, <code>$(</code>, <code>${</code>). A bare <code>&amp;</code> (background execution) is split out and refused in the read profile; <code>&amp;&gt;</code> and <code>&gt;&amp;</code> redirections remain allowed when they point at <code>/dev/null</code> or a file descriptor. Unparseable input is denied rather than guessed. <code>sudo ember policy check "command"</code> shows the decision without running anything.</p>
 <h2 id="the-hard-denylist-every-power-level-approval-or-not">The hard denylist (every power level, approval or not)</h2>
 <p>Wiping or formatting disks, <code>rm -rf /</code>, fork bombs, editing Ember's config, binary or services, stopping Ember, <code>systemd-run</code>, <code>nsenter</code>, <code>unshare</code>, <code>chroot</code>, raw D-Bus calls, changing the root password, and touching SSH host keys. Commands that <em>write</em> to cron, sudoers, systemd unit directories, <code>authorized_keys</code> or the audit log are also refused. Those are the routes by which code could run outside Ember's sandbox or erase its record. See <code>internal/policy/classify.go</code>.</p>
 <h2 id="locks-what-they-guarantee">Locks: what they guarantee</h2>
@@ -540,7 +541,7 @@ sudo ember docs ingest          # rebuild with embeddings
 </ol>
 <p>The real contents are fingerprinted (SHA-256 of names / first 64 KiB) outside the sandbox and compared with what each probe sees. Results, with fingerprints, are written to the audit log. If a check can't be run live (e.g. the agent is stopped), the lock is reported as <em>configured, not live-tested</em>, never as proven.</p>
 <h2 id="the-audit-log">The audit log</h2>
-<p><code>/var/log/ember/audit.jsonl</code> is written only by root (the broker and CLI). Each entry includes the SHA-256 of the previous entry. <code>ember audit verify</code> recomputes the chain and names the first line that was edited or removed. This makes tampering <strong>evident</strong>, not impossible. A root attacker could rewrite the entire file consistently. Ship the log off-box (e.g. with rsyslog or your log stack) if you need stronger guarantees.</p>
+<p><code>/var/log/ember/audit.jsonl</code> is written only by root (the broker and CLI). Each entry includes the SHA-256 of the previous entry. Appends hold an exclusive <code>flock</code> across read-tail, write and <code>fsync</code>, so the broker and the root CLI cannot emit the same sequence number or previous hash. <code>ember audit verify</code> recomputes the chain and names the first line that was edited or removed; it reports a duplicate sequence or duplicate previous hash separately from tampering. This makes tampering <strong>evident</strong>, not impossible. A root attacker could rewrite the entire file consistently. Ship the log off-box (e.g. with rsyslog or your log stack) if you need stronger guarantees.</p>
 <h2 id="prompt-injection">Prompt injection</h2>
 <p>Ember reads logs, file contents and command output. All of these can contain text written by an attacker (for example a crafted username in an SSH log line) that tries to instruct the model. Mitigations:</p>
 <ul>
@@ -559,7 +560,7 @@ sudo ember docs ingest          # rebuild with embeddings
 <ol>
 <li><strong>Open source.</strong> Everything is MIT-licensed and public at <code>github.com/CrystalRockMarket/ember</code>.</li>
 <li><strong>Inspectable.</strong> Go standard library only, no third-party modules, no generated code, no binary blobs. Release binaries are built with <code>-trimpath</code> by <code>scripts/build-release.sh</code> from the tagged source, and <code>SHA256SUMS</code> is published alongside them.</li>
-<li><strong>Audited.</strong> Before each release, the security-relevant code (<code>internal/policy</code>, <code>internal/broker</code>, <code>internal/locks</code>, <code>internal/audit</code>, the systemd units and the maintainer scripts) is reviewed by an AI-assisted audit using the strongest model the project can afford, and by a human. Findings and fixes are recorded below.</li>
+<li><strong>Reviewed and recorded.</strong> The security-relevant code (<code>internal/policy</code>, <code>internal/broker</code>, <code>internal/locks</code>, <code>internal/audit</code>, the systemd units and the maintainer scripts) is open to review, and each release records its review status and findings below. The independent AI-assisted audit is <strong>pending</strong> for this release; do not read the presence of a findings table as a completed audit.</li>
 </ol>
 <p>An audit lowers risk. It doesn't remove it. See <a href="#ember-security-model">SECURITY.md</a>.</p>
 <h2 id="status">Status</h2>
@@ -574,17 +575,30 @@ sudo ember docs ingest          # rebuild with embeddings
 </thead>
 <tbody>
 <tr>
+<td>0.1.0-beta.2</td>
+<td>2026-11-28</td>
+<td>Security release for S1/S2 below. Automated tests cover every reported bypass string, legitimate read commands, read-profile sandbox properties, hidden credential paths, audit-log locking, duplicate-prev detection and the existing suite. <strong>Independent AI-assisted audit: pending.</strong></td>
+<td>Beta. Use on test machines and servers you can rebuild; beta.2 is the only release that fixes S1/S2.</td>
+</tr>
+<tr>
 <td>0.1.0-beta.1</td>
 <td>2026-11-28</td>
 <td>Built with automated tests for the policy classifier, power levels, audit-chain tamper detection, config editing, leak detection and retrieval. <strong>Independent AI-assisted audit: pending.</strong></td>
-<td>Beta. Use on test machines and servers you can rebuild.</td>
+<td>Superseded by beta.2; has the S1 and S2 defects below. Do not deploy.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="security-note-beta2">Security note: 0.1.0-beta.2</h2>
+<p>Beta.1 had two privilege-boundary defects. Both were measured against the shipped policy at <code>power=observe</code> and are fixed in beta.2.</p>
+<ul>
+<li><strong>S1 — separator bypass.</strong> The classifier did not split on a bare <code>&amp;</code> and did not reject <code>(</code>, <code>)</code>, backticks, <code>$(</code>, <code>${</code> or braces. A command starting with an allowlisted word could be classified read-only while a trailing command ran as root in the read profile. Beta.2 splits on <code>&amp;</code> and refuses background execution, rejects those metacharacters, fails closed on unparseable input, and removes <code>sort</code>, <code>man</code> and <code>xargs</code> from the read allowlist.</li>
+<li><strong>S2 — root-only secrets readable.</strong> The read profile granted <code>CAP_DAC_READ_SEARCH</code> and did not hide <code>/root</code>, <code>/home</code> or the whole <code>/etc/ssh</code> tree, so <code>cat /root/.ssh/id_rsa</code> could be returned to the model. Beta.2 drops the capability, hides the credential paths in the broker and the agent unit, and denies IP egress in the read profile.</li>
+</ul>
+<p>Fix commit <code>4685418</code>. The regression tests are <code>TestClassifyBypassClosed</code>, <code>TestClassifyLegitimateReadsUnchanged</code>, <code>TestBuiltinHiddenCoversCredentials</code>, <code>TestReadProfileHardening</code> and <code>TestAgentUnitHidesSensitivePaths</code>. The independent AI-assisted audit for beta.2 remains <strong>pending</strong>.</p>
 <h2 id="how-to-reproduce-a-build">How to reproduce a build</h2>
 <pre><code class="language-sh">git clone https://github.com/CrystalRockMarket/ember &amp;&amp; cd ember
-git checkout v0.1.0-beta.1
-VERSION=0.1.0-beta.1 ./scripts/build-release.sh
+git checkout v0.1.0-beta.2
+VERSION=0.1.0-beta.2 ./scripts/build-release.sh
 sha256sum dist/ember-linux-amd64     # compare with the published SHA256SUMS
 </code></pre>
 <p>The Go toolchain version changes the output bytes. Record the one you used (<code>go version</code>) with any comparison.</p>
@@ -616,9 +630,9 @@ Residual risks:   …
 <h2 id="stage-3-a-launchpad-ppa">Stage 3: a Launchpad PPA</h2>
 <p><code>ppa:kituwa/ember</code>. Launchpad builds from <strong>source packages</strong>, which is good practice for Stage 4. The <code>packaging/debian-source/debian/</code> directory is a starting point using <code>dh-golang</code>:</p>
 <pre><code class="language-sh">cp -r packaging/debian-source/debian .
-dch -v 0.1.0~beta1-1~ppa1 --distribution noble &quot;PPA build&quot;
+dch -v 0.1.0~beta2-1~ppa1 --distribution noble &quot;PPA build&quot;
 debuild -S -sa
-dput ppa:kituwa/ember ../ember_0.1.0~beta1-1~ppa1_source.changes
+dput ppa:kituwa/ember ../ember_0.1.0~beta2-1~ppa1_source.changes
 </code></pre>
 <h2 id="stage-4-debian-then-ubuntu">Stage 4: Debian, then Ubuntu</h2>
 <p>Ubuntu automatically syncs most packages from Debian, so the route to "in Ubuntu" usually runs <strong>through Debian</strong>:</p>
@@ -645,7 +659,7 @@ dput ppa:kituwa/ember ../ember_0.1.0~beta1-1~ppa1_source.changes
     <a href="/docs/">Docs</a><a href="/docs/#ember-security-model">Security model</a><a href="/docs/#audit-record">Audit record</a>
     <a href="/releases/latest/SHA256SUMS">Checksums</a><a href="https://github.com/CrystalRockMarket/ember">Source (MIT)</a><a href="https://kituwa.com">Kituwa</a>
   </nav>
-  <p>© 2026 Kituwa · v0.1.0-beta.1 · Beta software, provided without warranty. Keep tested backups.</p>
+  <p>© 2026 Kituwa · v0.1.0-beta.2 · Beta software, provided without warranty. Keep tested backups.</p>
 </div></footer>
 <script src="/site.js" defer></script>
 <script defer src="https://analytics.kituwa.com/script.js" data-website-id="bdd48e7a-29ff-4121-896d-62e49d690bf4" data-host-url="https://ember.kituwa.com"></script>

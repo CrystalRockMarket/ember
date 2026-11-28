@@ -1,0 +1,66 @@
+=== curl -I https://ember.kituwa.com/
+HTTP/2 200 
+server: nginx
+date: Sat, 28 Nov 2026 21:23:57 GMT
+content-type: text/html; charset=utf-8
+content-length: 24017
+last-modified: Sat, 28 Nov 2026 21:17:55 GMT
+etag: "6b0b4503-5dd1"
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: default-src 'self'; script-src 'self' https://analytics.kituwa.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com; font-src 'self'; connect-src 'self' https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com https://sponsor.kituwa.com https://network.kituwa.com https://finance.kituwa.com; frame-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+accept-ranges: bytes
+
+
+=== curl -I https://ember.kituwa.com/install.sh
+HTTP/2 200 
+server: nginx
+date: Sat, 28 Nov 2026 21:23:57 GMT
+content-type: text/plain; charset=utf-8
+content-length: 2346
+last-modified: Sat, 28 Nov 2026 15:06:01 GMT
+etag: "6b0aedd9-92a"
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: default-src 'self'; script-src 'self' https://analytics.kituwa.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com; font-src 'self'; connect-src 'self' https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com https://sponsor.kituwa.com https://network.kituwa.com https://finance.kituwa.com; frame-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+cache-control: no-cache
+accept-ranges: bytes
+
+
+=== curl -I https://ember.kituwa.com/releases/latest/SHA256SUMS
+HTTP/2 200 
+server: nginx
+date: Sat, 28 Nov 2026 21:23:58 GMT
+content-type: application/octet-stream
+content-length: 396
+last-modified: Sat, 28 Nov 2026 21:23:21 GMT
+etag: "6b0b4649-18c"
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: default-src 'self'; script-src 'self' https://analytics.kituwa.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com; font-src 'self'; connect-src 'self' https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com https://sponsor.kituwa.com https://network.kituwa.com https://finance.kituwa.com; frame-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+cache-control: no-cache
+accept-ranges: bytes
+
+
+=== curl -I https://ember.kituwa.com/admin/
+HTTP/2 302 
+server: nginx
+date: Sat, 28 Nov 2026 21:23:58 GMT
+content-type: text/html; charset=utf-8
+cache-control: no-cache, no-store, must-revalidate, max-age=0
+expires: Thu, 01 Jan 1970 00:00:00 UTC
+location: https://auth.kituwa.com/authorize?approval_prompt=force&client_id=9d4aeaa1-a210-458e-81b0-9e4f40a2be27&code_challenge=k8QWDJbrOwuxbU5qnVGIvxKGKRhX0CUi31l6Jg0YsRE&code_challenge_method=S256&redirect_uri=https%3A%2F%2Fember.kituwa.com%2Fadmin%2Foidc%2Fcallback&response_type=code&scope=openid+profile+email+groups&state=582uU_76QJy10AZGf-c15L3bTgE_gPF9JpcBd8Q3cGk%3A%2F
+set-cookie: _kituwa_ember_csrf=MNG80Z4brTqFUm0HAjoLrVo9vhYRXWE8xXqWTVPGXkRMUefxSb9zpS01LdM8Z8jwiFXvLMRoM4jQ3B3kEEXc3SCAZY7XA6AR7dzL89g3GzzlzEyVrTIlw7kotEtQMgWVYn71m39Ac5ryUb9o5S39N13_aWWlC4tJNhkHUYe281i1GobOIhFBYE10xYX3ZPO4yRfnaC1U2Ze3PLV9KTcLhnU37Zcg2sEpmRgBBG1_3dkNfDGAQx6TWDGv_oBpzQNLBCbkRLPcPqjMbhwzi_EwgxzreciPQTPDURBL5qEq|1795901038|jGMJA1INzAW6LkvbvgCvECiQjw0LCCyHn9ZeP0RAFkQ=; Path=/; Max-Age=900; HttpOnly; Secure; SameSite=Lax
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: default-src 'self'; script-src 'self' https://analytics.kituwa.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com; font-src 'self'; connect-src 'self' https://hub.kituwa.com https://id.kituwa.com https://auth.kituwa.com https://analytics.kituwa.com https://sponsor.kituwa.com https://network.kituwa.com https://finance.kituwa.com; frame-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+
+

@@ -12,14 +12,30 @@ An audit lowers risk. It doesn't remove it. See [SECURITY.md](../SECURITY.md).
 
 | Version | Date | Review | Result |
 |---|---|---|---|
-| 0.1.0-beta.1 | 2026-11-28 | Built with automated tests for the policy classifier, power levels, audit-chain tamper detection, config editing, leak detection and retrieval. **Independent AI-assisted audit: pending.** | Beta. Use on test machines and servers you can rebuild. |
+| 0.1.0-beta.2 | 2026-11-28 | Security release for S1/S2 below. Automated tests cover every reported bypass string, legitimate read commands, read-profile sandbox properties, hidden credential paths, audit-log locking, duplicate-prev detection and the existing suite. **Independent AI-assisted audit: pending.** | Beta. Use on test machines and servers you can rebuild; beta.2 is the only release that fixes S1/S2. |
+| 0.1.0-beta.1 | 2026-11-28 | Built with automated tests for the policy classifier, power levels, audit-chain tamper detection, config editing, leak detection and retrieval. **Independent AI-assisted audit: pending.** | Superseded by beta.2; has the S1 and S2 defects below. Do not deploy. |
+
+## 0.1.0-beta.2 findings
+
+Both were measured against beta.1 at `power=observe` with the shipped code,
+not inferred from a model. The probe receipt is
+`receipts/audit/20261128-classifier-probe.txt`.
+
+| ID | Severity | Finding | Fix | Test that proves it closed |
+|---|---|---|---|---|
+| S1 | Critical | The classifier did not split on a bare `&` and did not reject `(`, `)`, backticks, `$(`, `${` or braces. A command starting with an allowlisted word was classified read-only while the trailing command ran as root inside the read profile (`/bin/sh -c "<whole string>"`). | Fix commit `4685418`. `internal/policy/classify.go` now splits on `&` and refuses background execution, is quote-aware, rejects unquoted metacharacters and command/parameter substitution, fails closed on unparseable input, refuses `VAR=value cmd` and absolute paths outside trusted binary directories, and removes `sort`, `man` and `xargs` from the read allowlist. | `TestClassifyBypassClosed`, `TestClassifyLegitimateReadsUnchanged`, `TestClassify` |
+| S2 | Critical | The read profile granted `CAP_DAC_READ_SEARCH`; the broker hidden list did not cover `/root`, `/home`, the whole `/etc/ssh` tree or `sudoers`, so `cat /root/.ssh/id_rsa` was read as root and returned to the model. | Fix commit `4685418`. `internal/broker/exec.go` drops the capability, sets `IPAddressDeny=any` and restricts address families; `internal/policy/policy.go` and the packaged agent unit hide `/root`, `/home`, `/etc/ssh`, `/etc/sudoers`, `/etc/sudoers.d` and `/var/lib/ember/*/keys`. | `TestBuiltinHiddenCoversCredentials`, `TestReadProfileHardening`, `TestAgentUnitHidesSensitivePaths` |
+| A1 | Medium | Concurrent root-CLI and broker writers could reuse the same in-memory seq/prev, and `Verify` reported a fork as generic tampering. | Fix commit `4685418`. `internal/audit/audit.go` holds an exclusive `flock` across read-tail, append and `fsync`, and reports duplicate seq/prev separately. | `TestConcurrentAppend`, `TestDuplicatePrevDistinguished`, `TestChain` |
+
+The independent AI-assisted audit for beta.2 is still **pending**. The rows
+above are maintainer-run regression evidence, not a substitute for that review.
 
 ## How to reproduce a build
 
 ```sh
 git clone https://github.com/CrystalRockMarket/ember && cd ember
-git checkout v0.1.0-beta.1
-VERSION=0.1.0-beta.1 ./scripts/build-release.sh
+git checkout v0.1.0-beta.2
+VERSION=0.1.0-beta.2 ./scripts/build-release.sh
 sha256sum dist/ember-linux-amd64     # compare with the published SHA256SUMS
 ```
 

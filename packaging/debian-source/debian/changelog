@@ -1,3 +1,12 @@
+ember (0.1.0~beta2-1) UNRELEASED; urgency=medium
+
+  * Security release: fix the beta.1 separator bypass (S1) and root-only
+    secret read (S2); hide credential paths in the broker and agent unit;
+    deny IP egress in the read profile; flock the audit log; add
+    `ember policy check`.
+
+ -- Kituwa <ember@kituwa.com>  Sat, 28 Nov 2026 22:00:00 -0500
+
 ember (0.1.0~beta1-1) UNRELEASED; urgency=medium
 
   * Initial release (beta).

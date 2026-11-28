@@ -1,0 +1,20 @@
+=== go version
+go version go1.24.5 linux/amd64
+=== go test -count=1 ./...
+?   	github.com/CrystalRockMarket/ember/cmd/ember	[no test files]
+?   	github.com/CrystalRockMarket/ember/internal/agent	[no test files]
+ok  	github.com/CrystalRockMarket/ember/internal/audit	0.090s
+ok  	github.com/CrystalRockMarket/ember/internal/broker	0.009s
+ok  	github.com/CrystalRockMarket/ember/internal/config	0.008s
+?   	github.com/CrystalRockMarket/ember/internal/hw	[no test files]
+?   	github.com/CrystalRockMarket/ember/internal/llm	[no test files]
+?   	github.com/CrystalRockMarket/ember/internal/locks	[no test files]
+ok  	github.com/CrystalRockMarket/ember/internal/monitor	0.007s
+?   	github.com/CrystalRockMarket/ember/internal/notify	[no test files]
+?   	github.com/CrystalRockMarket/ember/internal/paths	[no test files]
+ok  	github.com/CrystalRockMarket/ember/internal/policy	0.011s
+ok  	github.com/CrystalRockMarket/ember/internal/rag	0.003s
+?   	github.com/CrystalRockMarket/ember/internal/ui	[no test files]
+TEST_EXIT=0
+=== go vet ./...
+VET_EXIT=0

@@ -1,12 +1,13 @@
 {
-  "GET / (public beta)": {"status": "pass", "evidence": "200, TLS cert CN=ember.kituwa.com, LE YE1"},
+  "GET / (public beta)": {"status": "pass", "evidence": "200, TLS, live version 0.1.0-beta.2"},
   "Network bar first in <body>": {"status": "pass", "evidence": "<kituwa-network data-site=\"site-ember\"> on /, /docs/ and 404"},
-  "GET /docs/": {"status": "pass", "evidence": "200, bar present, same-origin network.js"},
+  "GET /docs/": {"status": "pass", "evidence": "200, security note beta.2 present, same-origin network.js"},
   "Unknown path": {"status": "pass", "evidence": "404, branded /404.html, bar present"},
   "GET /install.sh": {"status": "pass", "evidence": "200, text/plain; charset=utf-8, no-cache"},
-  "Packages vs served SHA256SUMS": {"status": "pass", "evidence": "4/4 sha256sum -c OK over HTTPS"},
+  "Packages vs served SHA256SUMS": {"status": "pass", "evidence": "4/4 sha256sum -c OK over HTTPS; local bytes match"},
+  "Security headers on every location": {"status": "pass", "evidence": "HSTS, CSP, nosniff, X-Frame-Options on /, /install.sh, /releases/latest/SHA256SUMS, /admin/"},
   "/admin/ Pocket ID gate": {"status": "pass", "evidence": "302 to auth.kituwa.com, PKCE S256, exact callback"},
   "Private root isolation": {"status": "pass", "evidence": "404/400 on direct and traversal probes"},
-  "nginx -t": {"status": "pass", "evidence": "syntax ok, test successful"},
+  "nginx -t": {"status": "pass", "evidence": "syntax ok, test successful after header snippet"},
   "Operator passkey sign-in": {"status": "pending", "evidence": "needs the owner's passkey; gate redirects only"}
 }

@@ -1,0 +1,9 @@
+--- pre-state 2026-11-28T16:23:35-05:00
+dpkg-query: no packages found matching ember
+passwd: absent
+ls: cannot access '/etc/ember': No such file or directory
+ls: cannot access '/var/lib/ember': No such file or directory
+drwxr-x--- 2 root 139 4096 Nov 28 15:50 /var/log/ember
+ls: cannot access '/lib/systemd/system/ember-*.service': No such file or directory
+is-enabled: not-found,not-found
+is-active:  inactive,inactive

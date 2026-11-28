@@ -25,7 +25,7 @@ SUMS = ROOT / "site/releases/latest/SHA256SUMS"
 CHECKS = ROOT / "deploy/receipts/live-checks.json"
 SERVED = ROOT / "deploy/receipts/served-checksums.txt"
 OUT = ROOT / "deploy/private/index.html"
-RELEASE = "v0.1.0-beta.1"
+RELEASE = "v0.1.0-beta.2"
 
 SSO_STAGES = [
     ("discovery", "https://auth.kituwa.com/.well-known/openid-configuration", "verified at publish"),

@@ -1,0 +1,12 @@
+--- 2026-11-28T16:23:35-05:00 sudo dpkg -i
+Selecting previously unselected package ember.
+(Reading database… 600090 files and directories currently installed.)
+Preparing to unpack …/ember_0.1.0~beta2_amd64.deb…
+Unpacking ember (0.1.0~beta2)…
+Setting up ember (0.1.0~beta2)…
+
+  Ember is installed. Set it up with:  sudo ember init
+  Beta software — keep tested backups. https://ember.kituwa.com
+
+DPKG_EXIT=0
+INSTALL=PASS

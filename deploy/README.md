@@ -22,14 +22,29 @@ ember.kituwa.com {
 
 ## nginx
 
+Security headers live in `deploy/nginx-ember-headers.conf` and must be
+installed as `/etc/nginx/snippets/ember-headers.conf`. nginx does not merge
+`add_header` across levels: every location that declares a header includes
+the snippet, otherwise it silently loses HSTS, CSP, nosniff and
+X-Frame-Options.
+
 ```
 server {
     server_name ember.kituwa.com;
     root /var/www/ember.kituwa.com;
     index index.html;
     error_page 404 /404.html;
-    location = /install.sh { default_type text/plain; add_header Cache-Control "no-cache"; }
-    location /releases/   { autoindex off; add_header Cache-Control "no-cache"; }
+    include /etc/nginx/snippets/ember-headers.conf;
+    location = /install.sh {
+        default_type text/plain;
+        include /etc/nginx/snippets/ember-headers.conf;
+        add_header Cache-Control "no-cache";
+    }
+    location /releases/ {
+        autoindex off;
+        include /etc/nginx/snippets/ember-headers.conf;
+        add_header Cache-Control "no-cache";
+    }
     location ~* \.(webp|png|jpg|svg|ico|css|js)$ { expires 7d; }
     # listen 443 ssl; … (certbot --nginx -d ember.kituwa.com)
 }

@@ -27,9 +27,9 @@ This gives users `apt update && apt upgrade` for Ember:
 
 ```sh
 cp -r packaging/debian-source/debian .
-dch -v 0.1.0~beta1-1~ppa1 --distribution noble "PPA build"
+dch -v 0.1.0~beta2-1~ppa1 --distribution noble "PPA build"
 debuild -S -sa
-dput ppa:kituwa/ember ../ember_0.1.0~beta1-1~ppa1_source.changes
+dput ppa:kituwa/ember ../ember_0.1.0~beta2-1~ppa1_source.changes
 ```
 
 ## Stage 4: Debian, then Ubuntu

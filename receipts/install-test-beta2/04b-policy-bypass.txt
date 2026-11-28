@@ -1,0 +1,16 @@
+--- 2026-11-28T16:23:35-05:00 sudo ember policy check (S1 separator bypass)
+command:    cat /etc/hostname & systemctl restart nginx
+verdict:    deny
+risk:       forbidden
+read_only:  false
+why:        cannot prove this is read-only: background execution (&) cannot be verified read-only
+✗ refused: cannot prove this is read-only: background execution (&) cannot be verified read-only
+EXIT=1
+--- 2026-11-28T16:23:35-05:00 sudo ember policy check (S2 root-only secret)
+command:    cat /root/.ssh/id_rsa
+verdict:    deny
+risk:       forbidden
+read_only:  false
+why:        touches locked path /root
+✗ refused: touches locked path /root
+EXIT=1

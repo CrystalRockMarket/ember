@@ -1,0 +1,8 @@
+--- 2026-11-28T16:23:35-05:00 sha256 of package
+17d8d52e2ba5337d5834921109b95a9ba779af3eef19515ac255a1df75a05845  /home/airdrop/projects/ember-kituwa/site/releases/latest/ember_0.1.0~beta2_amd64.deb
+--- expected line from SHA256SUMS
+17d8d52e2ba5337d5834921109b95a9ba779af3eef19515ac255a1df75a05845  ember_0.1.0~beta2_amd64.deb
+--- dpkg-deb control fields
+Package: ember
+Version: 0.1.0~beta2
+Architecture: amd64

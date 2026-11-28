@@ -1,0 +1,17 @@
+--- 2026-11-28T16:23:35-05:00 post-purge state
+dpkg -l: dpkg-query: no packages found matching ember
+binary: gone
+binary exists at /usr/bin/ember: no
+unit files: ls: cannot access '/lib/systemd/system/ember-*.service': No such file or directory
+is-enabled: not-found,not-found
+is-active:  inactive,inactive
+user: removed
+group: removed
+/etc/ember: gone
+/var/lib/ember: gone
+/var/log/ember: drwxr-x--- 2 root 139 4096 Nov 28 15:50 /var/log/ember
+/etc/systemd/system/ember-agent.service.d: gone
+--- dpkg -L ember (must be empty)
+dpkg-query: package 'ember' is not installed
+Use dpkg --contents (= dpkg-deb --contents) to list archive files contents.
+--- files still mentioning ember under /etc/systemd, /usr/lib/systemd

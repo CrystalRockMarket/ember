@@ -26,10 +26,12 @@ The broker identifies callers with `SO_PEERCRED` (kernel-supplied uid), and acce
 
 Every command Ember runs goes through `systemd-run` as a transient unit:
 
-- **Read-only commands** (classified from an allowlist of commands and arguments) get `ProtectSystem=strict`, `ProtectHome=read-only`, `PrivateDevices`, `PrivateTmp`, `ProtectKernelTunables/Modules`, `ProtectClock`, `NoNewPrivileges` and a capability set reduced to `CAP_DAC_READ_SEARCH`. A system-call filter blocks mount, reboot, module, swap, raw I/O, clock and signal syscalls. If the classifier is ever wrong about a command being read-only, the kernel still won't let it write.
+- **Read-only commands** (classified from an allowlist of commands and arguments) get `ProtectSystem=strict`, `ProtectHome=read-only`, `PrivateDevices`, `PrivateTmp`, `ProtectKernelTunables/Modules`, `ProtectClock`, `NoNewPrivileges` and an **empty capability set** (no `CAP_DAC_READ_SEARCH`). A system-call filter blocks mount, reboot, module, swap, raw I/O, clock and signal syscalls. `RestrictAddressFamilies` keeps Unix sockets and netlink for `systemctl`/`ip`/`ss`, while `IPAddressDeny=any` blocks all IP traffic, so a misjudged read cannot exfiltrate. If the classifier is ever wrong about a command being read-only, the kernel still won't let it write.
 - **Changing commands** see `/etc/ember`, `/usr/bin/ember`, `/var/lib/ember`, `/var/log/ember` and Ember's unit files **read-only**. Below `full`, they also lose `CAP_SYS_ADMIN`, `CAP_SYS_MODULE`, `CAP_SYS_RAWIO`, `CAP_SYS_BOOT` and friends, and the mount/module/reboot syscalls.
-- **All commands** have your locked paths (and, by default, `/etc/shadow`, `/etc/gshadow`, SSH host keys and Ember's own secrets) replaced by an inaccessible placeholder through `InaccessiblePaths=`.
+- **All commands** have your locked paths and a built-in credential set replaced by an inaccessible placeholder through `InaccessiblePaths=`: `/root`, `/home`, `/etc/ssh` (whole tree), `/etc/sudoers`, `/etc/sudoers.d`, `/var/lib/ember/*/keys`, plus (unless `hide_builtin` is off) `/etc/shadow`, `/etc/gshadow`, SSH host private keys and Ember's own secrets. The agent unit hides the same unconditional set.
 - Every command has a hard runtime limit.
+
+The classifier rejects unparseable shell input rather than guessing. It splits on `;`, `&&`, `||`, `|`, a bare `&` and newline, is quote-aware, and refuses unquoted `(`, `)`, `{`, `}` and command/parameter substitution (`` ` ``, `$(`, `${`). A bare `&` (background execution) is split out and refused in the read profile; `&>` and `>&` redirections are still allowed when they point at `/dev/null` or a file descriptor. An environment assignment before the command (`PATH=... cmd`) or an absolute path outside the trusted binary directories is not treated as a read.
 
 ## The hard denylist (every power level, approval or not)
 
@@ -53,7 +55,16 @@ The real contents are fingerprinted (SHA-256 of names / first 64 KiB) outside th
 
 ## The audit log
 
-`/var/log/ember/audit.jsonl` is written only by root (the broker and CLI). Each entry includes the SHA-256 of the previous entry. `ember audit verify` recomputes the chain and names the first line that was edited or removed. This makes tampering **evident**, not impossible. A root attacker could rewrite the entire file consistently. Ship the log off-box (e.g. with rsyslog or your log stack) if you need stronger guarantees.
+`/var/log/ember/audit.jsonl` is written only by root (the broker and CLI). Each entry includes the SHA-256 of the previous entry. Appends hold an exclusive `flock` across read-tail, write and `fsync`, so the broker and the root CLI cannot emit the same sequence number or previous hash. `ember audit verify` recomputes the chain and names the first line that was edited or removed; it reports a duplicate sequence or duplicate previous hash separately from tampering. This makes tampering **evident**, not impossible. A root attacker could rewrite the entire file consistently. Ship the log off-box (e.g. with rsyslog or your log stack) if you need stronger guarantees.
+
+## 0.1.0-beta.2 security note
+
+Beta.1 had two privilege-boundary defects, both fixed in beta.2:
+
+- **S1 — separator bypass.** The classifier did not split on a bare `&` and did not reject `(`, `)`, backticks, `$(`, `${` or braces. A command starting with an allowlisted word could therefore be classified read-only while a trailing command ran in the root read profile. Beta.2 splits on `&`, rejects those metacharacters, fails closed on unparseable input, and removes `sort`, `man` and `xargs` from the read allowlist.
+- **S2 — root-only secrets readable.** The read profile granted `CAP_DAC_READ_SEARCH` and the hidden list did not cover `/root`, `/home` or the whole `/etc/ssh` tree, so `cat /root/.ssh/id_rsa` could be returned to the model. Beta.2 drops the capability, hides the credential paths in the broker and the agent unit, and denies IP egress in the read profile.
+
+`sudo ember policy check "command"` shows the decision without running anything. These findings and their tests are recorded in [docs/AUDIT.md](docs/AUDIT.md). The independent AI-assisted audit for beta.2 remains **pending**.
 
 ## Prompt injection
 

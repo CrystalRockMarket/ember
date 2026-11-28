@@ -1,0 +1,16 @@
+=== served SHA256SUMS
+17d8d52e2ba5337d5834921109b95a9ba779af3eef19515ac255a1df75a05845  ember_0.1.0~beta2_amd64.deb
+6e43e9f48df566c7cbf2245d1fe5670678ff85bf930c9f22c73104b93964d043  ember_0.1.0~beta2_arm64.deb
+0993427324191f02fe8fa44d6742b0d10fa4bedf3fa031f255ef1190b617821b  ember_0.1.0-beta.2_linux_amd64.tar.gz
+fc9ce519cdcec18a96a3c6ba36e876bf3e3d4a6d82ee26bc92a6308aa7c4007d  ember_0.1.0-beta.2_linux_arm64.tar.gz
+=== sha256sum -c over HTTPS downloads
+ember_0.1.0~beta2_amd64.deb: OK
+ember_0.1.0~beta2_arm64.deb: OK
+ember_0.1.0-beta.2_linux_amd64.tar.gz: OK
+ember_0.1.0-beta.2_linux_arm64.tar.gz: OK
+=== byte comparison with local site/releases/latest
+MATCH SHA256SUMS
+MATCH ember_0.1.0~beta2_amd64.deb
+MATCH ember_0.1.0~beta2_arm64.deb
+MATCH ember_0.1.0-beta.2_linux_amd64.tar.gz
+MATCH ember_0.1.0-beta.2_linux_arm64.tar.gz

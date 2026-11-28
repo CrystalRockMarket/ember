@@ -1,0 +1,6 @@
+--- 2026-11-28T16:23:35-05:00 key material
+total 16
+drwxr-xr-x   2 root root  4096 Nov 28 16:23 .
+drwxr-xr-x 209 root root 12288 Nov 28 16:23 ..
+secrets.env: absent
+DEEPSEEK env: 0 matches
